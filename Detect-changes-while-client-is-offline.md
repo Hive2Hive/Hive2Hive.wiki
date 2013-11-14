@@ -7,4 +7,4 @@ To detect all these cases, we need three file trees to look at:
 3. FileTree in the UserProfile in the DHT
 
 Thus we can draw a table:
-![Synchronize](https://www.dropbox.com/s/jwudj5u4bhftgze/Synchronize.png)
+https://www.dropbox.com/s/jwudj5u4bhftgze/Synchronize.png
