@@ -1,1 +1,1 @@
-Welcome to the Hive2Hive wiki!
+For a full documentation of the Hive2Hive library, please refer to the project website: http://hive2hive.com/
