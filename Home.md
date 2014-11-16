@@ -8,7 +8,7 @@ There are many simple ways to improve this experience even more.
 [Start to contribute now!](#want-to-help-us-a-little-great)
 
 ## Questions? We are here to help!
-Make sure to check our [F.A.Q. section](https://github.com/Hive2Hive/Hive2Hive/wiki/F.A.Q.). We try to keep it up-to-date!
+Make sure to check our [FAQ section](https://github.com/Hive2Hive/Hive2Hive/wiki/FAQ). We try to keep it up-to-date!
 
 If you still have any questions, feel uncertain about an issue or your changes, feel free to reach us via email at [info@hive2hive.com](mailto:info@hive2hive.com). 
 
