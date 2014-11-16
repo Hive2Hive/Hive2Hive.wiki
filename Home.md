@@ -4,7 +4,8 @@ This wiki is about Hive2Hive, an open-source Java library for secure, distribute
 
 It is a **free** and **open-sourced**, **distributed** solution that focuses on maximum **security** and **privacy** of both users and data. It supports the whole feature set known from similar centralized approaches, such as Dropbox, OneDrive or Google Drive, all packed in a **clean, simple API**.
 
-There are many simple ways to improve this experience even more. [Start to contribute now!](#Want-to-help-us-a-little?-Great!)
+There are many simple ways to improve this experience even more.
+[Start to contribute now!](#want-to-help-us-a-little-great)
 
 ## Questions? We are here to help!
 Make sure to check our [F.A.Q. section](https://github.com/Hive2Hive/Hive2Hive/wiki/F.A.Q.). We try to keep it up-to-date!
