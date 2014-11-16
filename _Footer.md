@@ -1,1 +1,3 @@
-[Home](https://github.com/Hive2Hive/Hive2Hive/wiki) | [FAQ](https://github.com/Hive2Hive/Hive2Hive/wiki/F.A.Q.)
+**Hive2Hive**
+
+Email *[info@hive2hive.com](mailto:info@hive2hive.com)* | Twitter *[@Hive2Hive](https://twitter.com/Hive2Hive)* | StackOverflow *[#hive2hive](http://stackoverflow.com/questions/tagged/hive2hive)* | [Quora](http://www.quora.com/Hive2Hive)
