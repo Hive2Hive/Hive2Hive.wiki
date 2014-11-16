@@ -1,1 +1,3 @@
-This page contains some of the most frequently asked questions about Hive2Hive.
+* Is there a demo application?
+* Why is there a distinction between small and large files?
+* Can Hive2Hive be considered as a BTSync alternative?
