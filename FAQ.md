@@ -2,3 +2,5 @@
 * Does Hive2Hive require a GUI?
 * Why is there a distinction between small and large files?
 * Can Hive2Hive be considered as a BTSync alternative?
+* Is it possible to use Hive2Hive on Android?
+* Is there a Hive2Hive forum?
