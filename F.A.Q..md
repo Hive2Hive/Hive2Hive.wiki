@@ -1,0 +1,1 @@
+This page contains some of the most frequently asked questions about Hive2Hive.
