@@ -5,6 +5,7 @@
 * [[Getting Started|Getting-Started]]
   * [[Getting the Binaries|Getting-Started#getting-the-binaries]]
   * [[API Demonstration|Getting-Started#api-demonstration]]
+  * Project Structure
 
 * [[How To Use|How-To-Use]]
   * Hello World
@@ -14,6 +15,21 @@
   * File Management
 
 * [[How It Works|How-It-Works]]
+  * Overall Concept
+  * Security Aspects
+  * P2P Aspects
+  * User Management
+    * Register
+    * Login
+    * Logout
+  * File Management
+    * Add
+    * Delete
+    * Move
+    * Modify
+    * Recover
+    * Share
+  * Processes
 
 * [[FAQ|FAQ]]
 
