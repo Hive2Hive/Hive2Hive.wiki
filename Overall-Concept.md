@@ -135,3 +135,7 @@ For a better distribution of all data in the network, files are *chunked* to a u
 The [[Location Key|overall-concept#location-keys]] of each chunk is randomly generated, ensuring a uniform distribution among all peers in the DHT.
 
 Chunks are the essential data parts in the DHT. To achieve an efficient replication, the chunk size should be rather small and proportional to the assumed bandwith. The bandwidth may differ for each application: Some may need to synchronize chunks over the Internet while others only act in a LAN with higher throughput, lower error rates and latency.
+
+## Hive2Hive Model
+
+This class diagram shows the above mentioned components and shows their relations. All elements inherit from *NetworkContent* that ensures the proper handling of serialization, versioning, conflict handling and [[time-to-live|p2p-concepts#time-to-live-ttl]].
