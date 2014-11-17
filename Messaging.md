@@ -10,3 +10,19 @@ The procedure is shown with an example in the figure, where Alice wants to send 
 * 4. Before decrypting and executing the message with his own private key, Bob checks Alice’s signature with aid of her [[User Public Key|overall-concept#user-public-key]].
 
 ![Notification Mechanism](http://hive2hive.com/wp-content/uploads/2013/12/MessagingExample.png)
+
+## User Profile Tasks
+
+It may happen that no client of a given user is online. Thus, the user's [[User Locations|overall-concept#user-locations]] list is empty and cannot be used to fetch contact information. For such scenarios, Hive2Hive uses so called *user profile tasks* to achieve an indirect communication.
+
+When a sending user (A) wants a receiving user (B) to modify her private [[User Profile|overall-concept#user-profile]], but the receiving user currently has no online client, the sending user cannot *send* a message. Instead, the sender can *put* a user profile task to a specific other peer (C).
+
+Deriving the [[Location Key|overall-concept#location-keys]] of this other peer (C) in the receivers (B) stead can be achieved by hashing the User ID.
+
+As soon as the receiving user (B) logs in to the network, it checks, fetches and processes the task queue stored on peer (C).
+
+The peer responsible for a user's user profile tasks (C) stores all tasks in an ordered queue. The order needs to be conserved because there might be some dependencies between consecutive tasks.
+
+*Example: Bob receives a user profile task from Alice that invites him to a shared folder. Some moments later, Alice adds one or multiple files to the shared folder. Since Bob is not online, the tasks are queued in the network until he logs in the next time. The sharing task needs to be processed first, otherwise Bob does not know what to do with Alice’s files if he does not know that she shared the encircling folder with him.*)
+
+Similar to [[Messages|]], user profile tasks are encrypted with the receiver’s [[User Public Key|overall-concept#user-public-key]].
