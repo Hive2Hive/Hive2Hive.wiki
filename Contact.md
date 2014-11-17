@@ -18,8 +18,8 @@ Follow us on twitter and let's start a little chat.
 If you have found a bug, please raise an issue in the GitHub project. If you have forked the Hive2Hive project and developed a cool new feature or improvement, just send us a pull request!
 
 On the issues page, we introduced these two special tags:
-* *future work* For new features and extension that would be awesome to have in Hive2Hive.
-* *application idea* For ideas about applications that could be built by using Hive2Hive.
+* [*future work*](https://github.com/Hive2Hive/Hive2Hive/labels/future%20work) For new features and extension that would be awesome to have in Hive2Hive.
+* [*application idea*](https://github.com/Hive2Hive/Hive2Hive/labels/application%20idea) For ideas about applications that could be built by using Hive2Hive.
 
 ### StackOverflow
 
