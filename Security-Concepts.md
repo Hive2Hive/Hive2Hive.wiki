@@ -71,6 +71,10 @@ Hybrid encryption is recommended for large data as it improves the encryption/de
 
 ### Encryption of Messages
 
+Securing the communication in a P2P network is necessary when investigating the layers below. When TCP is used, the session is not necessarily secured. In case of UDP, a connection-less protocol, packet arrival is not verified and encryption at the application layer must be applied. Intermediate routers and *Internet Service Providers* (ISPs) could read and manipulate the message (*Man-In-The-Middle Attacks*). Encrypting the messages requires additional computation power but provides better security and privacy.
+
+The [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]] is used to secure all communication between different users and between different clients of the same user.
+
 All [[messages|messaging]] in Hive2Hive are encrypted in a hybrid manner.
 * AES, 256 bit key length
 * RSA, 2048 bit key length
