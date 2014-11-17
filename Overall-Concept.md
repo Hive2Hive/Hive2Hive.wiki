@@ -139,3 +139,5 @@ Chunks are the essential data parts in the DHT. To achieve an efficient replicat
 ## Hive2Hive Model
 
 This class diagram shows the above mentioned components and shows their relations. All elements inherit from *NetworkContent* that ensures the proper handling of serialization, versioning, conflict handling and [[time-to-live|p2p-concepts#time-to-live-ttl]].
+
+![Hive2Hive Class Diagram](http://hive2hive.com/wp-content/uploads/2013/12/ModelUML.png)
