@@ -131,4 +131,30 @@ observer.addFileObserverListener(listener);
 observer.start();
 ```
 
-## Project Strucutre
+## Project Structure
+
+The Hive2Hive library comprises multiple projects. The intention of this section is to give an abstracted overview of these projects and their corresponding package structure.
+
+### org.hive2hive.core
+
+As the name describes, this project contains the core functionality of the library. In particular, different aspects are placed in different packages:
+
+| **`org.hive2hive.X`** | **Description** |
+|---------------------|-----------------|
+| `.api` | Contains the interfaces and default implementations used for the library’s API. (i.e., configurations, network creation, user and file managers, etc.) |
+| `.exceptions` | Consists of specific exception classes of the library. (e.g., network exceptions, DHT exceptions, encryption exceptions) |
+| `.file` | Contains some utility classes concerning file synchronization and internal file operations, such as read/write from the local hard disk, etc. |
+| `.log` | Comprises classes for the logger and its configuration. |
+| `.model` | Holds the [[Hive2Hive Model|overall-concept#hive2hive-model]] classes. |
+| `.network`| Contains the interaction logic with the network and the DHT. This includes basic operations like bootsrapping, connection and DHT operations. Also, many types of diverse messages are defined here. |
+| `.processes` | Defines all process steps for the library’s functionalities. |
+| `.security` | Contains the security modules of the library. This includes encryption implementations, password generation, etc. |
+
+### org.hive2hive.client
+
+This project contains some runnables for testing purposes:
+
+| **Runnable** | **Description** |
+|--------------|-----------------|
+| `ConsoleClient.java` | A console-based client that is used to test the library API, the configurations and the underlying core functionalities. |
+| `FileObserver.java` | A sample implementation of a file observer that automatically interacts with the library API on any file system events. |
