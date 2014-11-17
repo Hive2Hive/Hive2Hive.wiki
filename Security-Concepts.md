@@ -39,9 +39,7 @@ Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key i
 
 This key is used for the following:
 * [[Data Encryption|security-concepts#encryption-of-data]]
-* [[Data Authentication|]]
 * [[Message Encryption|security-concepts#encryption-of-messages]]
-* [[Message Authentication|security-concepts#authentication-of-messages]]
 
 #### User Encryption Private Key
 
@@ -49,9 +47,7 @@ In Hive2Hive, the private key of a user's *User Encryption Key Pair* is referred
 
 This key is used for the following:
 * [[Data Decryption|security-concepts#encryption-of-data]]
-* [[Data Authentication|]]
 * [[Message Decryption|security-concepts#encryption-of-messages]]
-* [[Message Authentication|security-concepts#authentication-of-messages]]
 
 ### Encryption of Data
 
@@ -97,7 +93,19 @@ This key pair is used for the following:
 
 #### User Authentication Public Key
 
+In Hive2Hive, the public key of a user's *User Authentication Key Pair* is referred to as *User Authentication Public Key*. This key is provided to peers that store data objects of a user to guarantee the [[authentication of data|security-concepts#authentication-of-data]]. It is used to verify signatures that have been signed with the associated [[User Authentication Private Key|security-concepts#user-authentication-private-key]].
+
+This key is used for the following:
+* [[Data Signature Verification|security-concepts#authentication-of-data]]
+* [[Message Signature Verification|security-concepts#authentication-of-messages]]
+
 #### User Authentication Private Key
+
+In Hive2Hive, the private key of a user's *User Authentication Key Pair* is referred to as *User Authentication Private Key*. This key is used to sign data on the first put to guarantee the [[authentication of data|security-concepts#authentication-of-data]]. It is used to sign data objects that will be verified with the associated [[User Authentication Public Key|security-concepts#user-authentication-public-key]].
+
+This key is used for the following:
+* [[Data Signature|security-concepts#authentication-of-data]]
+* [[Message Signature|security-concepts#authentication-of-messages]]
 
 ### Authentication of Data
 
@@ -108,3 +116,5 @@ This mechanism allows a user to sign data objects with her [[User Authentication
 As long as the DHT location (composed out of [[Location Key|overall-concept#location-keys]], [[Content Key|overall-concept#content-keys]] and [[Domain Key|]]) has not yet been allocated, it can be used.
 
 ### Authentication of Messages
+
+All messages that traverse the network are signed beforehand. The signature is done with the private key of the sending user. The receiver verifies the message’s sender with the aid of the senders public key, which can easily be fetched from the network. Thus, the origin of the message can be verified. This mechanism does not only apply for communication between different users, but also for information flow between different clients of the same user.
