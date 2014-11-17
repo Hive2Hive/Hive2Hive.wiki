@@ -34,21 +34,37 @@ A user profile holds the following information:
 * [[Default Protection Key|#protection-key]]
 * [[Encryption Key|#encryption-key]]
 
-#### File Tree
+### UserPublicKey
+
+## File Management
+
+### File Tree
+
+In order to keep track of a user's files, her [[user profile|overall-concept#user-profile]] contains a tree of indices. This index tree is equitable to the file tree on the user's local disk.
 
 For every file or folder that gets stored with Hive2Hive, an index is created:
 * [[File Index|overall-concept#file-index]]
 * [[Folder Index|overall-concept#folder-index]]
 
-In order to keep track of a user's files, her user profile contains a tree of indices. This index tree is equitable to the file tree on the user's local disk.
+#### File Index
 
-##### File Index
+A *file index* comprises the following:
+* [[Per-file RSA Key Pair|overall-concept#file-key-pair]]
+* [[MD5 Version Hash|overall-concept#md5-version-hash]]
 
-A *file index* holds the per-file encryption RSA key pair. The public and the private key have two functions: The public key is used as the location key to store and retrieve the MetaFile; the private key is used to decrypt it (the purpose of a MetaFile is explained below). Next to the key pair, the FileIndex holds a MD5 hash of the newest file version such that the synchronization process is easier. Changes on disk and in the network can be compared much faster using this hash, than re-hashing all files when the comparison takes place. As a drawback, the hash needs to be updated when the content of the file is updated. Despite, to enable a fast file synchronization during the login it has been implemented this way.
+##### File RSA Key Pair
 
-##### Folder Index
+Each file index contains a per-file [RSA key pair](http://en.wikipedia.org/wiki/RSA_(cryptosystem)) for the encryption.
+
+The *public key* has two functions. It is used to encrypt the file, but also serves as [[Location Key|overall-concept#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
+
+The *private key* is used to decrypt the file.
+
+##### MD5 Version Hash
+
+Each file index also contains a [MD5 hash](http://en.wikipedia.org/wiki/MD5) of the newest version of the associated file. With the aid of this hash, the synchronization process is much easier. Comparing changes on the local disk and in the network is much faster than re-hashing all files when a comparison takes place. As a drawback, however, this hash needs to be updated as soon as the content of the associated file is updated.
+
+#### Folder Index
 
 In contrast to the file index, a *folder index* does not have a MD5 hash or an encryption key pair. A folder has additional sharing functionality and needs to hold a protection key in case it is shared with other users. The reason and mechanics of this key is described in the authenticity section.
 To be able to keep track over all sharers, a list of users having access to the folder is kept in the FolderIndex in the UserProfile. Knowing which users have access to which files are required for the push notifications: clients currently online receive messages when a file has been added, updated, moved or deleted.
-
-### UserPublicKey
