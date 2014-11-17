@@ -54,12 +54,12 @@ Hybrid encryption is recommended for large data as it improves the encryption/de
 
 | **Object** | **[[Location Key|overall-concept#location-keys]]** | **[[Content Key|overall-concept#content-keys]]** | Encryption |
 |--------|--------------|-------------|------------|
-| [[User Profile|overall-concept#user-profile]] | hash(*UserID*, Password, PIN) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
+| [[User Profile|overall-concept#user-profile]] | hash([[User ID, Password, PIN|security-concepts#user-credentials]]) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
 | [[Meta File|overall-concept#meta-file]] | hash(public key) | `META_FILE` | Hybrid with RSA (2048 bit) and AES (256 bit) |
 | [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | Hybrid with RSA (2048 bit) and AES (256 bit) |
-| [[User Public Key|overall-concept#user-public-key]] | hash(*UserID*) | `USER_PUBLIC_KEY` | public, not encrypted |
-| [[User Locations|overall-concept#user-locations]] | hash(*UserID*) | `USER_LOCATIONS` | public, not encrypted |
-| [[User Profile Task|messaging#user-profile-tasks]] | hash(*UserID*) | timestamp | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[User Public Key|overall-concept#user-public-key]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_PUBLIC_KEY` | public, not encrypted |
+| [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` | public, not encrypted |
+| [[User Profile Task|messaging#user-profile-tasks]] | hash([[User ID|security-concepts#user-credentials]]) | timestamp | Hybrid with RSA (2048 bit) and AES (256 bit) |
 
 ### Encryption of Messages
 
