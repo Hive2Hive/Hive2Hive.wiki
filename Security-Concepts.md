@@ -27,16 +27,31 @@ Another improvement in protecting the [[User Profile|overall-concept#user-profil
 
 ### User Encryption Key Pair
 
-Since different users might want to interact over the network, a mechanism is needed to guarantee a secure connection (e.g., to prevent *Man-In-The-Middle Attacks*) or to encrypt content before it is sent.
+Since different users might want to interact over the network, a mechanism is needed to guarantee a secure connection (e.g., to prevent *Man-In-The-Middle Attacks*) or to encrypt data before it is sent over the network.
 
-Therefore, a new key pair called *User RSA Key Pair*, is generated and assigned to the user during the registration process of a new user:
-* [[User Public Key|overall-concept#user-public-key]] – Announced and published in the DHT such that other users are able to encrypt content that is intended for this user only.
-* User Private Key – Kept secret in the user’s [[User Profile|overall-concept#user-profile]] and used to decrypt such content.
+Each user owns a personal [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]] that is created during the initial [[registration|]] and stored in the [[User Profile|overall-concept#user-profile]].
 
-#### User Public Key Location
+#### User Encryption Public Key
 
-The location in the DHT where the a user’s [[User Public Key|overall-concept#user-public-key]] is stored can be retrieved by hashing his user ID. So, as long as another user’s ID is known, her public key can be fetched and used to encrypt data that is intended to be read only by her.
-Generally, Hive2Hive encrypts all data that is traversing the network or stored in the DHT. The same applies for messages. This holds the content private and protects it from being read by users or clients that do not have the correct decryption key.
+In Hive2Hive, the public key of a user's *User Encryption Key Pair* is referred to as *User Encryption Public Key* and is published publicly in the DHT, such that everyone can find it. It is used to encrypt data that will be decrypted with the [[User Encryption Private Key|security-concepts#user-encryption-private-key]].
+
+Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key is easy and can be achieved by hashing the [[User ID|security-concepts#user-credentials]]. So, as long as another user’s user ID is known, her public encryption key can be fetched and used to encrypt data that is intended to be read only by her.
+
+This key is used for the following:
+* [[Data Encryption|]]
+* [[Data Authentication|]]
+* [[Message Encryption|security-concepts#encryption-of-messages]]
+* [[Message Authentication|security-concepts#authentication-of-messages]]
+
+#### User Encryption Private Key
+
+In Hive2Hive, the private key of a user's *User Encryption Key Pair* is referred to as *User Encryption Private Key* and is kept secret in the [[User Profile|overall-concept#user-profile]]. It is used to decrypt data that was encrypted with the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
+
+This key is used for the following:
+* [[Data Decryption|]]
+* [[Data Authentication|]]
+* [[Message Decryption|security-concepts#encryption-of-messages]]
+* [[Message Authentication|security-concepts#authentication-of-messages]]
 
 ### Encryption of Data
 
