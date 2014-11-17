@@ -66,5 +66,10 @@ Each file index also contains a [MD5 hash](http://en.wikipedia.org/wiki/MD5) of 
 
 #### Folder Index
 
-In contrast to the file index, a *folder index* does not have a MD5 hash or an encryption key pair. A folder has additional sharing functionality and needs to hold a protection key in case it is shared with other users. The reason and mechanics of this key is described in the authenticity section.
-To be able to keep track over all sharers, a list of users having access to the folder is kept in the FolderIndex in the UserProfile. Knowing which users have access to which files are required for the push notifications: clients currently online receive messages when a file has been added, updated, moved or deleted.
+In contrast to files, a folder can be shared. Thus, a *folder index* holds the following:
+* Protection Key
+* [[Sharer List|overall-concept#sharer-list]]
+
+##### Sharer List
+
+In order to keep track of all users that share the associated folder, a list of users having access to the folder is kept in the folder index. This list is considered when sending [[notifications|]] as soon as a file within the folder has been added, updated, moved or deleted.
