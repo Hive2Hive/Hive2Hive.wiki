@@ -15,7 +15,7 @@
   * File Management
 
 * [[How It Works|How-It-Works]]
-  * Overall Concept
+  * [[Overall Concept|Overall Concept]]
   * Security Aspects
   * P2P Aspects
   * User Management
