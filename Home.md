@@ -1,4 +1,4 @@
-<div style="text-align:center"><img src ="http://hive2hive.com/wp-content/uploads/2014/04/Hive2Hive_Icon-e1398611873118.png" /></div>
+![Hive2Hive Logo](http://hive2hive.com/wp-content/uploads/2014/11/github-wiki-logo.png)
 
 This wiki is about Hive2Hive, an open-source Java library for secure, distributed, P2P-based file synchronization and sharing.
 
