@@ -75,5 +75,12 @@ In order to ensure authenticity, data that is stored in the network, as well as 
 
 ### Authenticity of Data (Content Protection)
 
-Because *put* and *get* operations in a DHT are public, a major problem in peer-to-peer systems is the verification of authorized content access. In order to avoid unconscious (e.g., selection of an already used key) and conscious (e.g., manipulation attacks) network content modification, such as overwrites or deletes, any accessors modification permission has to be verified.
-Thus, Hive2Hive uses a mechanism that is referred to as Content Protection and provided by the underlying TomP2P framework. This mechanism allows to sign content with a Protection Key when it is put the first time into the DHT. As long as this DHT location (composed out of location key, content key and domain key) has not been allocated yet, it can be used. Due to the signature, only users owning the correct key are able to modify (overwrite, delete) the corresponding content.
+Because *put* and *get* operations in a DHT are public, a major problem in P2P systems is the verification of authorized content access. In order to avoid unconscious (e.g., selection of an already used key) and conscious (e.g., manipulation attacks) network content modifications, such as overwrites or deletes, every accessor's modification permission has to be verified.
+
+For this reason, Hive2Hive uses a mechanism that is referred to as *Content Protection* and is provided by the underlying TomP2P library. This mechanism allows to sign data objects with a so-called [[Protection Key|]] when they are put into the DHT the first time. Due to the signature, only users owning the correct protection key are able to modify the corresponding content.
+
+As long as the DHT location (composed out of [[Location Key|overall-concept#location-keys]], [[Content Key|overall-concept#content-keys]] and [[Domain Key|]]) has not yet been allocated, it can be used.
+
+#### Default Protection Key
+
+#### Generated Protection Keys
