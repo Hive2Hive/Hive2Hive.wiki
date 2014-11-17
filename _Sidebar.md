@@ -13,4 +13,4 @@
 
 * [[How It Works|How-It-Works]]
 
-* [[FAQ|https://github.com/Hive2Hive/Hive2Hive/wiki/FAQ]]
+* [[FAQ|FAQ]]
