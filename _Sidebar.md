@@ -30,7 +30,6 @@
     * Recover
     * Share
   * Processes
-  * User Profile Tasks
   * [[Messaging|Messaging]]
 
 * [[FAQ|FAQ]]
