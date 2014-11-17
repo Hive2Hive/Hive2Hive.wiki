@@ -111,6 +111,22 @@ This key is used for the following:
 * [[Data Signature|security-concepts#authentication-of-data]]
 * [[Message Signature|security-concepts#authentication-of-messages]]
 
+### Shared Authentication Key Pair
+
+By default, the [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]] is used to guarantee authentication. However, as soon as content in the DHT is about to be shared between users this per-user key pair cannot just be used and things become a bit more complicated.
+
+**Read/Write Access**
+
+In case a user grants one or multiple other users with full read/write access, a new *Shared Authentication Key Pair* needs to be created and the shared content re-signed with its private key. Of course, the newly generated key pair must be shared between the users.
+
+**Read-Only Access**
+
+In case a user grants one or multiple other users with read-only access, the creation of a new key pair is not necessary. The reading users can just use the sharers [[User Authentication Public Key|security-concepts#user-authentication-public-key]].
+
+In Hive2Hive, this applies for:
+* Shared Folders
+* [[User Profile Tasks|messaging#user-profile-tasks]]
+
 ### Authentication of Data
 
 Because *put* and *get* operations in a DHT are public, a major problem in P2P systems is the verification of authorized content access. In order to avoid unconscious (e.g., selection of an already used key) and conscious (e.g., manipulation attacks) network content modifications, such as overwrites or deletes, every accessor's modification permission has to be verified. Hive2Hive uses a mechanism that is referred to as *Content Protection* and is provided by the underlying TomP2P library. 
