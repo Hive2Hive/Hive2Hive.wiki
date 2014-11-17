@@ -1,6 +1,6 @@
 * [[Home|Home]]
 
-* [[Overview|Overview]]
+* [[Contribution|Contribution]]
 
 * [[Getting Started|Getting-Started]]
   * [[Getting the Binaries|Getting-Started#getting-the-binaries]]
