@@ -53,12 +53,12 @@ Every user using Hive2Hive can potentially possess several client machines. Thes
 
 Thus, deriving the [[Location Key|overall-concept#location-keys]] for these locations is easy and can be achieved by hashing the *User ID*.
 
-The user location list contains the following information:
-* List of online clients
-  * IP Address
-  * Port
+The user location list contains a list of all online clients (IP address and port).
 
 The user locations should always remain up-to-date. When a user's client logs in, a reference to it must be added to the list. When a user's client logs out, the reference must be removed (*friendly logout*). Since unfriendly logouts need to be considered as well, the user locations are checked and cleaned every time a client detects an inconsistent state.
+
+The user locations are used for the following:
+  * [[Message Sending|]]
 
 ## File Management
 
