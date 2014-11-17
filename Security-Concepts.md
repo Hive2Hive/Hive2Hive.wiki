@@ -123,9 +123,9 @@ In case a user grants one or multiple other users with full read/write access, a
 
 In case a user grants one or multiple other users with read-only access, the creation of a new key pair is not necessary. The reading users can just use the sharers [[User Authentication Public Key|security-concepts#user-authentication-public-key]].
 
-In Hive2Hive, this applies for:
-* Shared Folders
-* [[User Profile Tasks|messaging#user-profile-tasks]]
+This concept is used for:
+* [[Data Authentication|security-concepts#authentication-of-data]] of Shared Folders
+* [[Data Authentication|security-concepts#authentication-of-data]] of [[User Profile Tasks|messaging#user-profile-tasks]]
 
 ### Authentication of Data
 
