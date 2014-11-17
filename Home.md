@@ -1,4 +1,4 @@
-![Hive2Hive Logo](http://hive2hive.com/wp-content/uploads/2014/11/github-wiki-logo.png)
+![Hive2Hive Logo](http://hive2hive.com/wp-content/uploads/2014/11/github-wiki-logo1.png)
 
 ## What is Hive2Hive?
 
