@@ -69,13 +69,13 @@ A user profile holds the following information:
 * User ID
 * [[File Index Tree|overall-concept#file-tree]]
 * [[Protection RSA Key Pair|#protection-key-pair]]
-* [[Encryption RSA Key Pair|#encryption-key-pair]]
+* [[User RSA Key Pair|security-concepts#user-rsa-key-pair]]
 
 Although the user profile itself must remain private, the *User ID* can be made public, e.g., to retrieve invitations.
 
 ### User Public Key
 
-Each user owns a personal [[Encryption RSA Key Pair|#encryption-key-pair]] that is stored in the [[User Profile|overall-concept#user-profile]]. In Hive2Hive, the *public key* of this key pair is referred to as *User Public Key* and is published publicly in the DHT, such that everyone can find it.
+Each user owns a personal [[User RSA Key Pair|security-concepts#user-rsa-key-pair]] that is stored in the [[User Profile|overall-concept#user-profile]]. In Hive2Hive, the *public key* of this key pair is referred to as *User Public Key* and is published publicly in the DHT, such that everyone can find it.
 
 Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key is easy and can be achieved by hashing the *User ID*.
 
