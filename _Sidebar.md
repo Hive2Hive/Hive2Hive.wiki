@@ -31,7 +31,7 @@
     * Share
   * Processes
   * User Profile Tasks
-  * Notifications
+  * [[Notifications|Notifications]]
 
 * [[FAQ|FAQ]]
 
