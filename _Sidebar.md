@@ -16,3 +16,5 @@
 * [[How It Works|How-It-Works]]
 
 * [[FAQ|FAQ]]
+
+* [[Contact|Contact]]
