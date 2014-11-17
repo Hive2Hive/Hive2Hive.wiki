@@ -21,4 +21,18 @@ To keep the content of the [[User Profile|overall-concept#user-profile]] private
 
 #### User Profile Location
 
-Another improvement in protecting the [[User Profile|overall-concept#user-profile]] from unaithorized access is to hide it in the DHT. It should not be possible for an attacker to download and crack a very specific user profile. Therefore, the profile’s location is derived from a hash, out of a combination of all [[User Credentials|security-concerns#user-credentials]]. Doing it this way prevents a potential attacker to attack a specific user and instead can only fetch profiles of random users. However, the cracking of an encrypted user profile of an unknown user would be very improvident.
+Another improvement in protecting the [[User Profile|overall-concept#user-profile]] from unaithorized access is to hide it in the DHT. It should not be possible for an attacker to download and crack a very specific user profile. Therefore, the profile’s location is derived from a hash, out of a combination of all [[User Credentials|security-concepts#user-credentials]]. Doing it this way prevents a potential attacker to attack a specific user and instead can only fetch profiles of random users. However, the cracking of an encrypted user profile of an unknown user would be very improvident.
+
+## User Keys
+
+### User RSA Key Pair
+
+Since different users might want to interact over the network, a mechanism is needed to guarantee a secure connection (e.g., to prevent *Man-In-The-Middle Attacks*) or to encrypt content before it is sent.
+
+Therefore, a new key pair called *User RSA Key Pair*, is generated and assigned to the user during the registration process of a new user:
+* [[User Public Key|overall-concept#user-public-key]] – Announced and published in the DHT such that other users are able to encrypt content that is intended for this user only.
+* User Private Key – Kept secret in the user’s [[User Profile|overall-concept#user-profile]] and used to decrypt such content.
+
+#### User Public Key Location
+
+The location in the DHT where the a user’s [[User Public Key|overall-concept#user-public-key]] is stored can be retrieved by hashing his user ID. So, as long as another user’s ID is known, her public key can be fetched and used to encrypt data that is intended to be read only by her.
