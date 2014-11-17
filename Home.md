@@ -12,5 +12,7 @@ Although many well-known synchronization and sharing services exist, most of the
 
 The Hive2Hive library addresses these issues by providing a **free** and **open-sourced**, **distributed** and **scalable** solution that focuses on maximum **security** and **privacy** of both users and data. It supports the whole feature set known from similar centralized approaches, such as *Dropbox*, *OneDrive* or *Google Drive*, all packed in a **clean, simple API**.
 
-There are many simple ways to improve this experience even more. [[Start to contribute now!|Contribution]]
+There are many simple ways to improve this experience even more.
+
+[[Start to contribute now!|Contribution]]
 
