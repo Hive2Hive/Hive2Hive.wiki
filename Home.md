@@ -16,3 +16,36 @@ There are many simple ways to improve this experience even more.
 
 [[Start to contribute now!|Contribution]]
 
+## Features
+
+Hive2Hive offers the same basic functionality known from popular synchronization services. (e.g., *Dropbox*)
+On top of that, the library includes additional features such as security and versioning.
+
+* File Synchronization
+* File Sharing (including user permissions (*write*, *read-only*))
+* File Versioning (including conflict detection)
+* File Watchdog / Change Detection (automated, configurable)
+* Security (configurable, [see more](http://hive2hive.com/security-aspects/))
+  * Encryption of files
+  * Encryption of messages
+  * Authenticity of data and messages
+* Users can use multiple clients *(simulatenously)*
+* Multiple users can use the same machine *(simultaneously)*
+
+## Advantages
+
+Using the Hive2Hive library is very simple and has several advantages.
+
+* P2P Decentralization
+  * Scalability
+  * Heterogeneity
+  * Reliability & Fault-Tolerance
+* no file size limits (configurable)
+* platform independent (JVM)
+* headless deployment possible<sup>*</sup> (e.g., on a [Raspberry Pi](http://www.raspberrypi.org/))  
+* free & open-source
+* generously configurable & customizable
+* highly extendable
+* detailed documentation
+
+<sup>*</sup> Try our console-based [`org.hive2hive.client`](https://github.com/Hive2Hive/Hive2Hive/tree/master/org.hive2hive.client) by just executing the library `.jar`.
