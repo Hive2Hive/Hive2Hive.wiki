@@ -1,5 +1,7 @@
 To understand how Hive2Hive works under the hood, it is necessary to understand the overall concept. This page explains how the components are associated and interact.
 
+**Don't be shocked, it's actually pretty easy!**
+
 ## Distributed Hash Table (DHT)
 
 Hive2Hive relies on modern *peer-to-peer* (P2P) technology that is implemented by [TomP2P](https://github.com/tomp2p/TomP2P), the most advanced open-source DHT.
@@ -23,6 +25,14 @@ For each object stored in the DHT, the location key must always be known, otherw
 ![Location Keys](http://hive2hive.com/wp-content/uploads/2013/12/LocationKey.png)
 
 The figure shows the concept of a location key graphically on an example. If the location key is Alice’s user ID Alice (5147), the content is stored on node 4607 because it is the closest one. In contrast, the user ID Bob (1375) would lead to peer 1032. If a public key of an asymmetric key pair is used as the location key, the content gets statistically randomly distributed over the whole DHT. In the example, the target node of the public key’s hash is 243. A good balance of the data is required for a stable network.
+
+### Content Keys
+
+Hive2Hive uses so-called *content keys*, as used with TomP2P, and refers to another key dimension after the [Location Keys|overall-concept#location-keys]]. Simply speaking, it allows to store multiple data objects under the same location key, each having a different content key. For any given location key, one of 2^160 different content keys can be chosen.
+
+Normally, the content keys used in Hive2Hive are hashes of constants, depending on the type of the data to be stored. This reduces the probability of hash collisions.  
+
+Table
 
 ## User Management
 
