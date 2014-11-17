@@ -26,7 +26,7 @@ In case you don't want to use Maven, you can just download the [latest stable re
 ### Option 3: Clone from GitHub
 If you want to contribute to the Hive2Hive library project, this is what you should do. Cloning from GitHub gets the *bleeding edge* of development and thus some sources might not be stable. So this option is not recommended if you just want to use the library.
 
-## Hello World
+## API Demonstration
 
 The Hive2Hive library provides a simple API that is straightforward to use. ([View Source](https://github.com/Hive2Hive/Hive2Hive/tree/master/org.hive2hive.core/src/main/java/org/hive2hive/core/api))
 A short demonstration of the API and its basic usage are given here.
