@@ -31,8 +31,8 @@ The central element of the user management in Hive2Hive is the *user profile*. T
 
 A user profile holds the following information:
 * [[File Index Tree|overall-concept#file-tree]]
-* [[Default Protection Key|#protection-key]]
-* [[Encryption Key|#encryption-key]]
+* [[Protection RSA Key Pair|#protection-key-pair]]
+* [[Encryption RSA Key Pair|#encryption-key-pair]]
 
 ### UserPublicKey
 
@@ -67,7 +67,7 @@ Each file index also contains a [MD5 hash](http://en.wikipedia.org/wiki/MD5) of 
 #### Folder Index
 
 In contrast to files, a folder can be shared. Thus, a *folder index* holds the following:
-* Protection Key
+* Protection Key Pair
 * [[Sharer List|overall-concept#sharer-list]]
 
 ##### Sharer List
@@ -76,5 +76,21 @@ In order to keep track of all users that share the associated folder, a list of 
 
 ### Meta File
 
-A *meta file* is a separate object in the DHT, stored on a random peer in the DHT. A MetaFile has a list of FileVersions, which again have a list of file chunks. For a better distribution of the heavy data in the network, all files are chunked with a user-configurable chunk size. Each chunk is encrypted with the same private key located in the MetaFile. The appropriate public key is also stored in the MetaFile. The location key of each chunk is randomly generated, ensuring that the chunks are evenly distributed over all peers in the network.
-The chunk are the crucial data in the DHT; for an efficient replication, the chunk size is intended to be rather small and proportional to the assumed bandwidth. This may differ for each application; some need to synchronize chunks over the Internet while others only act in a local area network which provides higher bandwidths, lower error rates and lower latencies.
+A *meta file* is a separate object in the DHT, stored on a random peer in the DHT. It contains the following meta information about the associated file:
+* RSA Key-Pair
+* List of [[File Versions|overall-concept#file-version]]
+
+#### File Version
+
+A *file version* represents a single version in time of a file. It contains the following information:
+* Version Counter
+* File Size
+* Date
+* List of [[File Chunks|overall-concept#file-chunk]]
+
+##### File Chunk
+
+For a better distribution of all data in the network, files are *chunked* to a user-configurable size. All chunks of a file are encrypted with the same public key that is stored in the [[Meta File|overall-concept#meta-file]]. 
+The [[Location Key|overall-concept#location-keys]] of each chunk is randomly generated, ensuring a uniform distribution among all peers in the DHT.
+
+Chunks are the essential data parts in the DHT. To achieve an efficient replication, the chunk size should be rather small and proportional to the assumed bandwith. The bandwidth may differ for each application: Some may need to synchronize chunks over the Internet while others only act in a LAN with higher throughput, lower error rates and latency.
