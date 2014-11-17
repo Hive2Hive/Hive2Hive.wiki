@@ -36,3 +36,28 @@ Therefore, a new key pair called *User RSA Key Pair*, is generated and assigned 
 #### User Public Key Location
 
 The location in the DHT where the a user’s [[User Public Key|overall-concept#user-public-key]] is stored can be retrieved by hashing his user ID. So, as long as another user’s ID is known, her public key can be fetched and used to encrypt data that is intended to be read only by her.
+
+## Encryption
+
+Generally, Hive2Hive encrypts all data that is traversing the network or stored in the DHT. The same applies for messages. This holds the content private and protects it from being read by users or clients that do not have the correct decryption key.
+
+### Encryption of Data
+
+The encryption of data depends on what the data represents. This is due to the fact that different data needs to be found and accessed in different ways or might even be decrypted by more than one user. See the table below to see the different encryption approaches.
+
+Currently, the Hive2Hive library discriminates the following encryption modes:
+* [AES](http://en.wikipedia.org/wiki/Advanced_Encryption_Standard), symmetric encryption (128 bit, 192 bit or 256 bit)
+* [RSA](http://en.wikipedia.org/wiki/RSA_(cryptosystem)), asymmetric encryption (512 bit, 1024 bit, 2048 bit or 4096 bit)
+* AES + RSA, hybrid encryption
+
+Hybrid encryption is recommended for large data as it improves the encryption/decryption time by a factor of *~1000*. First, the content is symmetrically encrypted with a generated random *initialization vector* (IV) and a generated AES key. Then, these two encryption parameters are asymmetrically encrypted with the RSA public key.
+
+### Encryption of Messages
+
+All [[messages|messaging]] in Hive2Hive are encrypted in a hybrid manner.
+* AES, 256 bit key length
+* RSA, 2048 bit key length
+
+The message content is symmetrically encrypted with a generated random *initialization vector* (IV) and a generated AES key. Then, these two encryption parameters are asymmetrically encrypted with the RSA public key of the receiver.
+
+## Authenticity
