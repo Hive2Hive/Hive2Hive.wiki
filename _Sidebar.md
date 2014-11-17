@@ -30,6 +30,8 @@
     * Recover
     * Share
   * Processes
+  * User Profile Tasks
+  * Notifications
 
 * [[FAQ|FAQ]]
 
