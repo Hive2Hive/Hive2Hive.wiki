@@ -26,7 +26,7 @@ The figure shows the concept of a location key graphically on an example. If the
 
 ## User Management
 
-### The User Profile
+### User Profile
 The central element of the user management in Hive2Hive is the *user profile*. This user profile contains all relevant information about a user in the network. Thus, a user’s profile has not much in common with those profiles on social platforms like Facebook. In contrast, it must be kept private!
 
 A user profile holds the following information:
@@ -46,6 +46,19 @@ Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key i
 The user public key is used for the following:
 * [[Message Encryption|]]
 * [[Message Authentication|]]
+
+### User Locations
+
+Every user using Hive2Hive can potentially possess several client machines. These clients may even be online at the same time. So in order to know what clients of a user are online, some lookup mechanism for their respective locations is required. For this reason, a per-user list, called *user locations*, is published publicly in the DHT, such that everyone can find it.
+
+Thus, deriving the [[Location Key|overall-concept#location-keys]] for these locations is easy and can be achieved by hashing the *User ID*.
+
+The user location list contains the following information:
+* List of online clients
+  * IP Address
+  * Port
+
+The user locations should always remain up-to-date. When a user's client logs in, a reference to it must be added to the list. When a user's client logs out, the reference must be removed (*friendly logout*). Since unfriendly logouts need to be considered as well, the user locations are checked and cleaned every time a client detects an inconsistent state.
 
 ## File Management
 
