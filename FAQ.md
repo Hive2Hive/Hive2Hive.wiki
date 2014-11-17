@@ -4,3 +4,4 @@
 * Can Hive2Hive be considered as a BTSync alternative?
 * Is it possible to use Hive2Hive on Android?
 * Is there a Hive2Hive forum?
+* Why does Hive2Hive use TomP2P?
