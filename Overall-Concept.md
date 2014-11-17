@@ -30,17 +30,28 @@ The figure shows the concept of a location key graphically on an example. If the
 The central element of the user management in Hive2Hive is the *user profile*. This user profile contains all relevant information about a user in the network. Thus, a user’s profile has not much in common with those profiles on social platforms like Facebook. In contrast, it must be kept private!
 
 A user profile holds the following information:
+* User ID
 * [[File Index Tree|overall-concept#file-tree]]
 * [[Protection RSA Key Pair|#protection-key-pair]]
 * [[Encryption RSA Key Pair|#encryption-key-pair]]
 
-### UserPublicKey
+Although the user profile itself must remain private, the *User ID* can be made public, e.g., to retrieve invitations.
+
+### User Public Key
+
+Each user owns a personal [[Encryption RSA Key Pair|#encryption-key-pair]] that is stored in the [[User Profile|overall-concept#user-profile]]. In Hive2Hive, the *public key* of this key pair is referred to as *User Public Key* and is published publicly in the DHT, such that everyone can find it.
+
+Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key is easy and can be achieved by hashing the *User ID*.
+
+The user public key is used for the following:
+* [[Message Encryption|]]
+* [[Message Authentication|]]
 
 ## File Management
 
 ### File Tree
 
-In order to keep track of a user's files, her [[user profile|overall-concept#user-profile]] contains a tree of indices. This index tree is equitable to the file tree on the user's local disk.
+In order to keep track of a user's files, her [[User Profile|overall-concept#user-profile]] contains a tree of indices. This index tree is equitable to the file tree on the user's local disk.
 
 For every file or folder that gets stored with Hive2Hive, an index is created:
 * [[File Index|overall-concept#file-index]]
