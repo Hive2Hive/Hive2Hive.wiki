@@ -29,7 +29,7 @@ Another improvement in protecting the [[User Profile|overall-concept#user-profil
 
 Since different users might want to interact over the network, a mechanism is needed to guarantee a secure connection (e.g., to prevent *Man-In-The-Middle Attacks*) or to encrypt data before it is sent over the network.
 
-Each user owns a personal [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]] that is created during the initial [[registration|]] and stored in the [[User Profile|overall-concept#user-profile]].
+Each user owns a personal *User Encryption Key Pair* that is created during the initial [[registration|]] and stored in the [[User Profile|overall-concept#user-profile]].
 
 #### User Encryption Public Key
 
@@ -38,7 +38,7 @@ In Hive2Hive, the public key of a user's *User Encryption Key Pair* is referred 
 Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key is easy and can be achieved by hashing the [[User ID|security-concepts#user-credentials]]. So, as long as another user’s user ID is known, her public encryption key can be fetched and used to encrypt data that is intended to be read only by her.
 
 This key is used for the following:
-* [[Data Encryption|]]
+* [[Data Encryption|security-concepts#encryption-of-data]]
 * [[Data Authentication|]]
 * [[Message Encryption|security-concepts#encryption-of-messages]]
 * [[Message Authentication|security-concepts#authentication-of-messages]]
@@ -48,7 +48,7 @@ This key is used for the following:
 In Hive2Hive, the private key of a user's *User Encryption Key Pair* is referred to as *User Encryption Private Key* and is kept secret in the [[User Profile|overall-concept#user-profile]]. It is used to decrypt data that was encrypted with the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
 
 This key is used for the following:
-* [[Data Decryption|]]
+* [[Data Decryption|security-concepts#encryption-of-data]]
 * [[Data Authentication|]]
 * [[Message Decryption|security-concepts#encryption-of-messages]]
 * [[Message Authentication|security-concepts#authentication-of-messages]]
@@ -87,11 +87,23 @@ The message content is symmetrically encrypted with a generated random *initiali
 
 In order to ensure authenticity, data that is stored in the network, as well as messages traversing it, are signed by owner or sender, respectively.
 
+Each user owns a personal *User Authentication Key Pair* that is created during the initial [[registration|]] and stored in the [[User Profile|overall-concept#user-profile]].
+
+This key pair is used for the following:
+* [[Data Authentication|security-concepts#authentication-of-data]] of the [[User Profile|overall-concept#user-profile]].
+* [[Data Authentication|security-concepts#authentication-of-data]] of the [[User Locations|overall-concept#user-locations]].
+* [[Data Authentication|security-concepts#authentication-of-data]] of the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
+* [[Data Authentication|security-concepts#authentication-of-data]] of private (not [[shared|]]) content, such as [[Meta Files|overall-concept#meta-file]] and [[File Chunks|overall-concept#file-chunk]].
+
+#### User Authentication Public Key
+
+#### User Authentication Private Key
+
 ### Authentication of Data
 
-Because *put* and *get* operations in a DHT are public, a major problem in P2P systems is the verification of authorized content access. In order to avoid unconscious (e.g., selection of an already used key) and conscious (e.g., manipulation attacks) network content modifications, such as overwrites or deletes, every accessor's modification permission has to be verified.
+Because *put* and *get* operations in a DHT are public, a major problem in P2P systems is the verification of authorized content access. In order to avoid unconscious (e.g., selection of an already used key) and conscious (e.g., manipulation attacks) network content modifications, such as overwrites or deletes, every accessor's modification permission has to be verified. Hive2Hive uses a mechanism that is referred to as *Content Protection* and is provided by the underlying TomP2P library. 
 
-For this reason, Hive2Hive uses a mechanism that is referred to as *Content Protection* and is provided by the underlying TomP2P library. This mechanism allows to sign data objects with a so-called [[Protection Key|]] when they are put into the DHT the first time. Due to the signature, only users owning the correct protection key are able to modify the corresponding content.
+This mechanism allows a user to sign data objects with her [[User Authentication Private Key|security-concepts#user-authentication-private-key]] when they are put to the DHT the first time. The next time any user tries to modify a data object, the correct [[User Authentication Public Key|security-concepts#user-authentication-public-key]] must be provided. Thus, only users owning the correct key are able to modify the corresponding content.
 
 As long as the DHT location (composed out of [[Location Key|overall-concept#location-keys]], [[Content Key|overall-concept#content-keys]] and [[Domain Key|]]) has not yet been allocated, it can be used.
 
