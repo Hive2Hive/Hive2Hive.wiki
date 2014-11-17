@@ -52,6 +52,15 @@ Currently, the Hive2Hive library discriminates the following encryption modes:
 
 Hybrid encryption is recommended for large data as it improves the encryption/decryption time by a factor of *~1000*. First, the content is symmetrically encrypted with a generated random *initialization vector* (IV) and a generated AES key. Then, these two encryption parameters are asymmetrically encrypted with the RSA public key.
 
+| **Object** | **[[Location Key|overall-concept#location-keys]]** | **[[Content Key|overall-concept#content-keys]]** | Encryption |
+|--------|--------------|-------------|------------|
+| [[User Profile|overall-concept#user-profile]] | hash(*UserID*, Password, PIN) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
+| [[Meta File|overall-concept#meta-file]] | hash(public key) | `META_FILE` | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[User Public Key|overall-concept#user-public-key]] | hash(*UserID*) | `USER_PUBLIC_KEY` | public, not encrypted |
+| [[User Locations|overall-concept#user-locations]] | hash(*UserID*) | `USER_LOCATIONS` | public, not encrypted |
+| [[User Profile Task|messaging#user-profile-tasks]] | hash(*UserID*) | timestamp | Hybrid with RSA (2048 bit) and AES (256 bit) |
+
 ### Encryption of Messages
 
 All [[messages|messaging]] in Hive2Hive are encrypted in a hybrid manner.
@@ -61,3 +70,10 @@ All [[messages|messaging]] in Hive2Hive are encrypted in a hybrid manner.
 The message content is symmetrically encrypted with a generated random *initialization vector* (IV) and a generated AES key. Then, these two encryption parameters are asymmetrically encrypted with the RSA public key of the receiver.
 
 ## Authenticity
+
+In order to ensure authenticity, data that is stored in the network, as well as messages traversing it, are signed by owner or sender, respectively.
+
+### Authenticity of Data (Content Protection)
+
+Because *put* and *get* operations in a DHT are public, a major problem in peer-to-peer systems is the verification of authorized content access. In order to avoid unconscious (e.g., selection of an already used key) and conscious (e.g., manipulation attacks) network content modification, such as overwrites or deletes, any accessors modification permission has to be verified.
+Thus, Hive2Hive uses a mechanism that is referred to as Content Protection and provided by the underlying TomP2P framework. This mechanism allows to sign content with a Protection Key when it is put the first time into the DHT. As long as this DHT location (composed out of location key, content key and domain key) has not been allocated yet, it can be used. Due to the signature, only users owning the correct key are able to modify (overwrite, delete) the corresponding content.
