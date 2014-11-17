@@ -32,7 +32,14 @@ Hive2Hive uses so-called *content keys*, as used with TomP2P, and refers to anot
 
 Normally, the content keys used in Hive2Hive are hashes of constants, depending on the type of the data to be stored. This reduces the probability of hash collisions.  
 
-Table
+| **Object** | **Location Key** | **Content Key** | **Encryption** |
+|--------|--------------|-------------|------------|
+| [[User Profile|overall-concept#user-profile]] | hash(*UserID*, Password, PIN) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
+| [[Meta File|overall-concept#meta-file]] | hash(public key) | `META_FILE` | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[User Public Key|overall-concept#user-public-key]] | hash(*UserID*) | `USER_PUBLIC_KEY` | public, not encrypted |
+| [[User Locations|overall-concept#user-locations]] | hash(*UserID*) | `USER_LOCATIONS` | public, not encrypted |
+| [[User Profile Task|messaging#user-profile-tasks]] | hash(*UserID*) | timestamp | Hybrid with RSA (2048 bit) and AES (256 bit) |
 
 ## User Management
 
