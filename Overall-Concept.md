@@ -73,3 +73,8 @@ In contrast to files, a folder can be shared. Thus, a *folder index* holds the f
 ##### Sharer List
 
 In order to keep track of all users that share the associated folder, a list of users having access to the folder is kept in the folder index. This list is considered when sending [[notifications|]] as soon as a file within the folder has been added, updated, moved or deleted.
+
+### Meta File
+
+A *meta file* is a separate object in the DHT, stored on a random peer in the DHT. A MetaFile has a list of FileVersions, which again have a list of file chunks. For a better distribution of the heavy data in the network, all files are chunked with a user-configurable chunk size. Each chunk is encrypted with the same private key located in the MetaFile. The appropriate public key is also stored in the MetaFile. The location key of each chunk is randomly generated, ensuring that the chunks are evenly distributed over all peers in the network.
+The chunk are the crucial data in the DHT; for an efficient replication, the chunk size is intended to be rather small and proportional to the assumed bandwidth. This may differ for each application; some need to synchronize chunks over the Internet while others only act in a local area network which provides higher bandwidths, lower error rates and lower latencies.
