@@ -18,7 +18,7 @@ To understand how Hive2Hive works under the hood, it is necessary to understand 
       * [[Sharer List|overall-concept#sharer-list]]
   * [[Meta File|overall-concept#meta-file]]
     * [[File Version|overall-concept#file-version]]
-    * [[File Chunk|overall-concept#-file-chunk]]
+    * [[File Chunk|overall-concept#file-chunk]]
 * [[Hive2Hive Model|overall-concept#hive2hive-model]]
 
 ## Distributed Hash Table (DHT)
