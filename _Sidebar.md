@@ -16,8 +16,8 @@
 
 * [[How It Works|How-It-Works]]
   * [[Overall Concept|Overall Concept]]
-  * Security Aspects
-  * P2P Aspects
+  * Security Concepts
+  * P2P Concepts
   * User Management
     * Register
     * Login
