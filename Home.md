@@ -4,7 +4,7 @@
 
 **Hive2Hive** is an open-source library, written in Java, for secure, distributed, P2P-based file synchronization and sharing. It is built on top of [TomP2P](https://github.com/tomp2p/TomP2P), an advanced, high-performance DHT for multi-key-value pairs. The Hive2Hive project is licensed under the [MIT License](http://opensource.org/licenses/MIT) and any contribution is welcome.
 
-**Problems of common sync and sharing services**
+### Problems of Common Sync and Sharing Services
 
 Although many well-known synchronization and sharing services exist, most of them exhibit the following drawbacks:
 * centralized client-server approaches, data resides in large, external data centers
@@ -15,9 +15,9 @@ Although many well-known synchronization and sharing services exist, most of the
 * user is bound to the respective pricing and terms of service
 * no version control, no conflict management
 
-**Hive2Hive is the solution!**
+### Hive2Hive is the Solution!
 
-The Hive2Hive library addresses these issues by providing a **free** and **open-sourced**, **distributed** and **scalable** solution that focuses on maximum **security** and **privacy** of both users and data. It supports the whole feature set known from similar centralized approaches, such as *Dropbox*, *OneDrive* or *Google Drive*, and adds functionality for file **versioning** and **conflict management**. All packed in a **clean, simple API**.
+The Hive2Hive library addresses these issues by providing a **free** and **open-sourced**, **distributed** and **scalable** solution that focuses on maximum **security** and **privacy** of both users and data. Aside of this, it supports the whole feature set known from similar centralized approaches, such as *Dropbox*, *OneDrive* or *Google Drive*, and adds functionality for file **versioning** and **conflict management**. All packed in a **clean, simple API**.
 
 There are many simple ways to improve this experience even more.
 
@@ -25,7 +25,7 @@ There are many simple ways to improve this experience even more.
 
 ## Features
 
-Hive2Hive offers the same basic functionality known from popular synchronization services. (e.g., *Dropbox*)
+Hive2Hive offers the same basic functionality known from popular synchronization services (e.g., *Dropbox*).
 On top of that, the library includes additional features such as security and versioning.
 
 * File Synchronization
