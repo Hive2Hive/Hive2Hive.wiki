@@ -23,9 +23,9 @@ To keep the content of the [[User Profile|overall-concept#user-profile]] private
 
 Another improvement in protecting the [[User Profile|overall-concept#user-profile]] from unaithorized access is to hide it in the DHT. It should not be possible for an attacker to download and crack a very specific user profile. Therefore, the profile’s location is derived from a hash, out of a combination of all [[User Credentials|security-concepts#user-credentials]]. Doing it this way prevents a potential attacker to attack a specific user and instead can only fetch profiles of random users. However, the cracking of an encrypted user profile of an unknown user would be very improvident.
 
-## User Keys
+## Encryption
 
-### User RSA Key Pair
+### User Encryption Key Pair
 
 Since different users might want to interact over the network, a mechanism is needed to guarantee a secure connection (e.g., to prevent *Man-In-The-Middle Attacks*) or to encrypt content before it is sent.
 
@@ -36,9 +36,6 @@ Therefore, a new key pair called *User RSA Key Pair*, is generated and assigned 
 #### User Public Key Location
 
 The location in the DHT where the a user’s [[User Public Key|overall-concept#user-public-key]] is stored can be retrieved by hashing his user ID. So, as long as another user’s ID is known, her public key can be fetched and used to encrypt data that is intended to be read only by her.
-
-## Encryption
-
 Generally, Hive2Hive encrypts all data that is traversing the network or stored in the DHT. The same applies for messages. This holds the content private and protects it from being read by users or clients that do not have the correct decryption key.
 
 ### Encryption of Data
@@ -69,11 +66,13 @@ All [[messages|messaging]] in Hive2Hive are encrypted in a hybrid manner.
 
 The message content is symmetrically encrypted with a generated random *initialization vector* (IV) and a generated AES key. Then, these two encryption parameters are asymmetrically encrypted with the RSA public key of the receiver.
 
-## Authenticity
+## Authentication
+
+### User Authentication Key Pair
 
 In order to ensure authenticity, data that is stored in the network, as well as messages traversing it, are signed by owner or sender, respectively.
 
-### Authenticity of Data (Content Protection)
+### Authentication of Data
 
 Because *put* and *get* operations in a DHT are public, a major problem in P2P systems is the verification of authorized content access. In order to avoid unconscious (e.g., selection of an already used key) and conscious (e.g., manipulation attacks) network content modifications, such as overwrites or deletes, every accessor's modification permission has to be verified.
 
@@ -81,6 +80,4 @@ For this reason, Hive2Hive uses a mechanism that is referred to as *Content Prot
 
 As long as the DHT location (composed out of [[Location Key|overall-concept#location-keys]], [[Content Key|overall-concept#content-keys]] and [[Domain Key|]]) has not yet been allocated, it can be used.
 
-#### Default Protection Key
-
-#### Generated Protection Keys
+### Authentication of Messages
