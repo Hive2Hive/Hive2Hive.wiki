@@ -1,3 +1,7 @@
+* [[Getting the Binaries|getting-started#getting-the-binaries]]
+* [[API Demonstration|getting-started#api-demonstration]]
+* [[Project Structure|getting-started#project-structure]]
+
 ## Getting the Binaries
 
 There are three easy ways to get and include the Hive2Hive library into your project.
@@ -126,3 +130,5 @@ IFileObserver observer = new H2HFileObserver(rootDirectory.toFile());
 observer.addFileObserverListener(listener);
 observer.start();
 ```
+
+## Project Strucutre
