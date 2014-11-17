@@ -7,7 +7,6 @@ To understand how Hive2Hive works under the hood, it is necessary to understand 
   * [[Content Keys|overall-concept#content-keys]]
 * [[User Management|overall-concept#user-management]]
   * [[User Profile|overall-concept#user-profile]]
-  * [[User Public Key|overall-concept#user-public-key]]
   * [[User Locations|overall-concept#user-locations]]
 * [[File Management|overall-concept#file-management]]
   * [[File Tree|overall-concept#file-tree]]
@@ -67,21 +66,11 @@ The central element of the user management in Hive2Hive is the *user profile*. T
 
 A user profile holds the following information:
 * User ID
+* [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]]
+* [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]]
 * [[File Index Tree|overall-concept#file-tree]]
-* [[Protection RSA Key Pair|#protection-key-pair]]
-* [[User RSA Key Pair|security-concepts#user-rsa-key-pair]]
 
 Although the user profile itself must remain private, the *User ID* can be made public, e.g., to retrieve invitations.
-
-### User Public Key
-
-Each user owns a personal [[User RSA Key Pair|security-concepts#user-rsa-key-pair]] that is stored in the [[User Profile|overall-concept#user-profile]]. In Hive2Hive, the *public key* of this key pair is referred to as *User Public Key* and is published publicly in the DHT, such that everyone can find it.
-
-Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key is easy and can be achieved by hashing the *User ID*.
-
-The user public key is used for the following:
-* [[Message Encryption|]]
-* [[Message Authentication|]]
 
 ### User Locations
 
