@@ -2,22 +2,22 @@
 
 * [[Contribution|Contribution]]
 
-* [[Getting Started|Getting-Started]]
-  * [[Getting the Binaries|Getting-Started#getting-the-binaries]]
-  * [[API Demonstration|Getting-Started#api-demonstration]]
+* [[Getting Started|getting-started]]
+  * [[Getting the Binaries|getting-started#getting-the-binaries]]
+  * [[API Demonstration|getting-started#api-demonstration]]
   * Project Structure
 
-* [[How To Use|How-To-Use]]
+* [[How To Use|how-to-use]]
   * Hello World
   * Creating a P2P Network
   * Joining a P2P Network
   * User Management
   * File Management
 
-* [[How It Works|How-It-Works]]
-  * [[Overall Concept|Overall Concept]]
-  * Security Concepts
-  * P2P Concepts
+* [[How It Works|how-it-works]]
+  * [[Overall Concept|overall-concept]]
+  * [[Security Concepts|security-concepts]]
+  * [[P2P Concepts|p2p-concepts]]
   * User Management
     * Register
     * Login
@@ -30,10 +30,10 @@
     * Recover
     * Share
   * Processes
-  * [[Messaging|Messaging]]
+  * [[Messaging|messaging]]
 
-* [[FAQ|FAQ]]
+* [[FAQ|faq]]
 
-* [[Contact|Contact]]
+* [[Contact|contact]]
 
-* [[About Us|About Us]]
+* [[About Us|about-us]]
