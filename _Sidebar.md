@@ -5,7 +5,7 @@
 * [[Getting Started|getting-started]]
   * [[Getting the Binaries|getting-started#getting-the-binaries]]
   * [[API Demonstration|getting-started#api-demonstration]]
-  * Project Structure
+  * [[Project Structure|getting-started#project-structure]]
 
 * [[How To Use|how-to-use]]
   * Hello World
