@@ -47,11 +47,11 @@ The figure shows the concept of a location key graphically on an example. If the
 
 ### Content Keys
 
-Hive2Hive uses so-called *content keys*, as used with TomP2P, and refers to another key dimension after the [Location Keys|overall-concept#location-keys]]. Simply speaking, it allows to store multiple data objects under the same location key, each having a different content key. For any given location key, one of 2^160 different content keys can be chosen.
+Hive2Hive uses so-called *content keys*, as used with TomP2P, and refers to another key dimension after the [[Location Keys|overall-concept#location-keys]]. Simply speaking, it allows to store multiple data objects under the same location key, each having a different content key. For any given location key, one of 2^160 different content keys can be chosen.
 
 Normally, the content keys used in Hive2Hive are hashes of constants, depending on the type of the data to be stored. This reduces the probability of hash collisions.  
 
-| **Object** | **Location Key** | **Content Key** | **Encryption** |
+| **Object** | **Location Key** | **Content Key** | **[[Encryption|security-concepts#encryption]]** |
 |--------|--------------|-------------|------------|
 | [[User Profile|overall-concept#user-profile]] | hash(*UserID*, Password, PIN) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
 | [[Meta File|overall-concept#meta-file]] | hash(public key) | `META_FILE` | Hybrid with RSA (2048 bit) and AES (256 bit) |
