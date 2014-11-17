@@ -58,7 +58,7 @@ The user location list contains a list of all online clients (IP address and por
 The user locations should always remain up-to-date. When a user's client logs in, a reference to it must be added to the list. When a user's client logs out, the reference must be removed (*friendly logout*). Since unfriendly logouts need to be considered as well, the user locations are checked and cleaned every time a client detects an inconsistent state.
 
 The user locations are used for the following:
-  * [[Message Sending|]]
+  * [[Messaging|messaging]]
 
 ## File Management
 
@@ -96,7 +96,7 @@ In contrast to files, a folder can be shared. Thus, a *folder index* holds the f
 
 ##### Sharer List
 
-In order to keep track of all users that share the associated folder, a list of users having access to the folder is kept in the folder index. This list is considered when sending [[notifications|]] as soon as a file within the folder has been added, updated, moved or deleted.
+In order to keep track of all users that share the associated folder, a list of users having access to the folder is kept in the folder index. This list is considered when sending [[Notifications|messaging#notifications]] as soon as a file within the folder has been added, updated, moved or deleted.
 
 ### Meta File
 
