@@ -20,6 +20,8 @@ To understand how Hive2Hive works under the hood, it is necessary to understand 
     * [[File Chunk|overall-concept#file-chunk]]
 * [[Hive2Hive Model|overall-concept#hive2hive-model]]
 
+***
+
 ## Distributed Hash Table (DHT)
 
 Hive2Hive relies on modern *peer-to-peer* (P2P) technology that is implemented by [TomP2P](https://github.com/tomp2p/TomP2P), the most advanced open-source DHT.
@@ -59,6 +61,8 @@ Normally, the content keys used in Hive2Hive are hashes of constants, depending 
 | [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` | public, not encrypted |
 | [[User Profile Task|messaging#user-profile-tasks]] | hash([[User ID|security-concepts#user-credentials]]) | timestamp | Hybrid with RSA (2048 bit) and AES (256 bit) |
 
+***
+
 ## User Management
 
 ### User Profile
@@ -84,6 +88,8 @@ The user locations should always remain up-to-date. When a user's client logs in
 
 The user locations are used for the following:
   * [[Messaging|messaging]]
+
+***
 
 ## File Management
 
@@ -143,6 +149,8 @@ For a better distribution of all data in the network, files are *chunked* to a u
 The [[Location Key|overall-concept#location-keys]] of each chunk is randomly generated, ensuring a uniform distribution among all peers in the DHT.
 
 Chunks are the essential data parts in the DHT. To achieve an efficient replication, the chunk size should be rather small and proportional to the assumed bandwith. The bandwidth may differ for each application: Some may need to synchronize chunks over the Internet while others only act in a LAN with higher throughput, lower error rates and latency.
+
+***
 
 ## Hive2Hive Model
 
