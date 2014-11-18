@@ -68,12 +68,12 @@ Normally, the content keys used in Hive2Hive are hashes of constants, depending 
 The central element of the user management in Hive2Hive is the *user profile*. This user profile contains all relevant information about a user in the network. Thus, a user’s profile has not much in common with those profiles on social platforms like Facebook. In contrast, it must be kept private!
 
 A user profile holds the following information:
-* User ID
+* [[User ID|security-concepts#user-credentials]]
 * [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]]
 * [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]]
 * [[File Index Tree|overall-concept#file-tree]]
 
-Although the user profile itself must remain private, the *User ID* can be made public, e.g., to retrieve invitations.
+Although the user profile itself must remain private, the user ID can be made public, e.g., to retrieve invitations.
 
 ### User Locations
 
