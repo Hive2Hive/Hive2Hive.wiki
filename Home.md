@@ -29,13 +29,12 @@ Hive2Hive offers the same basic functionality known from popular synchronization
 On top of that, the library includes additional features such as security and versioning.
 
 * File Synchronization
-* File Sharing (including user permissions (*write*, *read-only*))
-* File Versioning (including conflict detection)
+* File Sharing (including user permissions (*read/write*, *read-only*))
+* File Versioning and Conflict Management
 * File Watchdog / Change Detection (automated, configurable)
-* Security (configurable, [see more](http://hive2hive.com/security-aspects/))
-  * Encryption of files
-  * Encryption of messages
-  * Authenticity of data and messages
+* [[Security|security-concepts]] *(configurable)*
+  * [[Encryption|security-concepts#encryption]] of files and messages
+  * [[Authentication|security-concepts#authentication]] of data and messages
 * Users can use multiple clients *(simulatenously)*
 * Multiple users can use the same machine *(simultaneously)*
 
