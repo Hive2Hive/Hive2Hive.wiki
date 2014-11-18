@@ -167,19 +167,17 @@ This key is used for the following:
 
 ### Shared Authentication Key Pair
 
-By default, the [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]] is used to guarantee authentication. However, as soon as content in the DHT is about to be shared between users this per-user key pair cannot just be used and things become a bit more complicated.
+By default, the [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]] is used to guarantee authentication. However, as soon as content in the DHT is about to be shared between users, this per-user key pair cannot be used anymore.
 
-**Read/Write Access**
+Instead, a new key pair, the *Shared Authentication Key Pair*, needs to be created and used for the authentication of the shared content. This applies for both *read/write* and *read-only* [[Access Permissions|]].
 
-In case a user grants one or multiple other users with full read/write access, a new *Shared Authentication Key Pair* needs to be created and the shared content re-signed with its private key. Of course, the newly generated key pair must be shared between the users.
-
-**Read-Only Access**
-
-In case a user grants one or multiple other users with read-only access, the creation of a new key pair is not necessary. The reading users can just use the sharers [[User Authentication Public Key|security-concepts#user-authentication-public-key]].
-
-This concept is used for:
-* [[Data Authentication|security-concepts#authentication-of-data]] of Shared Folders
-* [[Data Authentication|security-concepts#authentication-of-data]] of [[User Profile Tasks|messaging#user-profile-tasks]]
+This key-pair is used for [[Data Authentication|security-concepts#authentication-of-data]] of:
+* Shared Folders:
+  * [[Meta Folder|overall-concept#meta-folder]]
+* Shared Files:
+  * [[Meta File|overall-concept#meta-file]]
+  * [[File Chunk|overall-concept#file-chunk]]
+* [[User Profile Tasks|messaging#user-profile-tasks]]
 
 ### Authentication of Data
 
