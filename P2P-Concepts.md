@@ -1,3 +1,11 @@
+## User Connection
+
+### User Client
+
+#### Master Client
+
+### Client Session
+
 ## Versioning & Conflict Management (vDHT)
 
 ## Time-To-Live (TTL)
