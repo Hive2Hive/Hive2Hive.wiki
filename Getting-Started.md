@@ -2,6 +2,8 @@
 * [[API Demonstration|getting-started#api-demonstration]]
 * [[Project Structure|getting-started#project-structure]]
 
+***
+
 ## Getting the Binaries
 
 There are three easy ways to get and include the Hive2Hive library into your project.
@@ -29,6 +31,8 @@ In case you don't want to use Maven, you can just download the [latest stable re
 
 ### Option 3: Clone from GitHub
 If you want to contribute to the Hive2Hive library project, this is what you should do. Cloning from GitHub gets the *bleeding edge* of development and thus some sources might not be stable. So this option is not recommended if you just want to use the library.
+
+***
 
 ## API Demonstration
 
@@ -130,6 +134,8 @@ IFileObserver observer = new H2HFileObserver(rootDirectory.toFile());
 observer.addFileObserverListener(listener);
 observer.start();
 ```
+
+***
 
 ## Project Structure
 
