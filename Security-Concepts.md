@@ -9,6 +9,9 @@ In this section, the most fundamental security concerns and aspects, which are c
   * [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]]
     * [[User Encryption Public Key|security-concepts#user-encryption-public-key]]
     * [[User Encryption Private Key|security-concepts#user-encryption-private-key]]
+  * [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]]
+    * [[File Encryption Public Key|security-concepts#file-encryption-public-key]]
+    * [[File Encryption Private Key|security-concepts#file-encryption-private-key]]
   * [[Encryption of Data|security-concepts#encryption-of-data]]
   * [[Encryption of Messages|security-concepts#encryption-of-messages]]
 * [[Authentication|security-concepts#authentication]]
@@ -71,6 +74,27 @@ In Hive2Hive, the private key of a user's *User Encryption Key Pair* is referred
 This key is used for the following:
 * [[Data Decryption|security-concepts#encryption-of-data]]
 * [[Message Decryption|security-concepts#encryption-of-messages]]
+
+### File Encryption Key Pair
+
+Hive2Hive provides a per-file encryption for all files in the network. Before getting stored in the DHT, each file is split up into multiple [[File Chunks|overall-concept#file-chunk]], each of them using this exact per-file *file encryption key pair*.
+
+This file encryption key pair is stored in the [[File Index|overall-concept]] of the file.
+
+#### File Encryption Public Key
+
+In Hive2Hive, the public key of a file's *File Encryption Key Pair* is referred to as *File Encryption Public Key* and is stored in the [[File Index|overall-concept#file-index]] of the file. It is used to encrypt files that will be decrypted with the [[File Encryption Private Key|security-concepts#file-encryption-private-key]].
+
+This key is used for the following:
+* [[Data Encryption|security-concepts#encryption-of-data]] of all [[File Chunks|overall-concept#file-chunk]] of a file.
+* It serves as [[Location Key|overall-concept#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
+
+#### File Encryption Private Key
+
+In Hive2Hive, the private key of a file's *File Encryption Key Pair* is referred to as *File Encryption Private Key* and is stored in the [[File Index|overall-concept#file-index]] of the file. It is used to decrypt files that was encrypted with the [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
+
+This key is used for the following:
+* [[Data Decryption|security-concepts#encryption-of-data]] of all [[File Chunks|overall-concept#file-chunk]] of a file.
 
 ### Encryption of Data
 
