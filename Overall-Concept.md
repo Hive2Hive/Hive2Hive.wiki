@@ -106,6 +106,8 @@ A *file index* comprises the following:
 * [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]]
 * [[MD5 Version Hash|overall-concept#md5-version-hash]]
 
+The [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is used to derive the [[Location Key|overall-concept#location-keys]] of the file's [[Meta File|overall-concept#meta-file]].
+
 ##### MD5 Version Hash
 
 Each file index also contains a [MD5 hash](http://en.wikipedia.org/wiki/MD5) of the newest version of the associated file. With the aid of this hash, the synchronization process is much easier. Comparing changes on the local disk and in the network is much faster than re-hashing all files when a comparison takes place. As a drawback, however, this hash needs to be updated as soon as the content of the associated file is updated.
@@ -113,7 +115,9 @@ Each file index also contains a [MD5 hash](http://en.wikipedia.org/wiki/MD5) of 
 #### Folder Index
 
 In contrast to files, a folder can be shared. Thus, a *folder index* holds the following:
-* [[Protection Key Pair|]]
+* An [[Authentication|security-concepts#authentication]] key pair:
+  * [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]] - If the folder is *not* shared.
+  * [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]] - If the folder is shared.
 * [[Sharer List|overall-concept#sharer-list]]
 
 ##### Sharer List
@@ -123,10 +127,9 @@ In order to keep track of all users that share the associated folder, a list of 
 ### Meta File
 
 A *meta file* is a separate object in the DHT. It contains the following meta information about the associated file:
-* [[RSA Key-Pair|]]
 * List of [[File Versions|overall-concept#file-version]]
 
-Deriving the [[Location Key|overall-concept#location-keys]] for a meta file can be achieved by hashing the [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
+Deriving the [[Location Key|overall-concept#location-keys]] for a meta file can be achieved by hashing the [[File Encryption Public Key|security-concepts#file-encryption-public-key]] that is stored in the [[File Index|overall-concept#file-index]].
 
 #### File Version
 
