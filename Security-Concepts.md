@@ -66,7 +66,7 @@ Each user owns a personal *User Encryption Key Pair* that is created during the 
 
 In Hive2Hive, the public key of a user's *User Encryption Key Pair* is referred to as *User Encryption Public Key* and is published publicly in the DHT, such that everyone can find it. It is used to encrypt data that will be decrypted with the [[User Encryption Private Key|security-concepts#user-encryption-private-key]].
 
-Thus, deriving the [[Location Key|overall-concept#location-keys]] for this key is easy and can be achieved by hashing the [[User ID|security-concepts#user-credentials]]. So, as long as another user’s user ID is known, her public encryption key can be fetched and used to encrypt data that is intended to be read only by her.
+Deriving the [[Location Key|overall-concept#location-keys]] for this key is achieved by hashing the [[User ID|security-concepts#user-credentials]].
 
 This key is used for the following:
 * [[Data Encryption|security-concepts#encryption-of-data]]
@@ -153,7 +153,7 @@ This key pair is used for the following:
 
 #### User Authentication Public Key
 
-In Hive2Hive, the public key of a user's *User Authentication Key Pair* is referred to as *User Authentication Public Key*. This key is provided to peers that store data objects of a user to guarantee the [[authentication of data|security-concepts#authentication-of-data]]. It is used to verify signatures that have been signed with the associated [[User Authentication Private Key|security-concepts#user-authentication-private-key]].
+In Hive2Hive, the public key of a user's *User Authentication Key Pair* is referred to as *User Authentication Public Key* and is stored privately in the [[User Profile|overall-concept#user-profile]]. This key is provided to peers that store data objects of a user to guarantee the [[authentication of data|security-concepts#authentication-of-data]]. It is used to verify signatures that have been signed with the associated [[User Authentication Private Key|security-concepts#user-authentication-private-key]].
 
 This key is used for the following:
 * [[Data Signature Verification|security-concepts#authentication-of-data]]
