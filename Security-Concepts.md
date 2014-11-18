@@ -35,6 +35,11 @@ So as to protect a user in the P2P network, she is required to provide a set of 
 
 In Hive2Hive, the set of these three parameters is referred to the term *user credentials*. The different parameters are required in different applications of the library in order to ensure a user’s privacy.
 
+The user ID is used for the following:
+* Serves as [[Location Key|overall-concept#location-keys]] for the [[User Profile|overall-concept#user-profile]].
+* Serves as [[Location Key|overall-concept#location-keys]] for the [[User Locations|overall-concept#user-profile]].
+* Serves as [[Location Key|overall-concept#location-keys]] for the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
+
 ### User Profile Protection
 
 All information about a user is stored in the [[User Profile|overall-concept#user-profile]]. Hence, it is of utmost importance to protect this profile as it contains all security keys needed by the user.
@@ -87,7 +92,7 @@ In Hive2Hive, the public key of a file's *File Encryption Key Pair* is referred 
 
 This key is used for the following:
 * [[Data Encryption|security-concepts#encryption-of-data]] of all [[File Chunks|overall-concept#file-chunk]] of a file.
-* It serves as [[Location Key|overall-concept#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
+* Serves as [[Location Key|overall-concept#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
 
 #### File Encryption Private Key
 
