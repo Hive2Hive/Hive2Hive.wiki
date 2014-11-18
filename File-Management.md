@@ -46,8 +46,16 @@ The process for adding a folder includes the following steps:
 
 ## Modify
 
-Hive2Hive supports file versioning, meaning that multiple versions of a file can be stored in the network. Once a file is [[added|user-management#add]] to the network, it can be updated according to the file modifications on the local disk.
+Hive2Hive supports file versioning, meaning that multiple versions of a file can be stored in the network. Once a file is [[added|user-management#add]] to the network, it can be updated according to the file modifications on the local disk. Such modifications can only be made to files, because folders don't have a version history.
 
+The modify process includes the following steps:
+
+1. The file size (configurable) is validated.
+2. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT.
+3. The modified file is split up into multiple, new [[File Chunks|overall-concept#file-chunk]].
+  1. Each new file chunk is encrypted with the [[File Encryption Public Key|security-concepts#file-encryption-public-key]] that resides in the meta file.
+   2. For each new file chunk, a random [[Location Key|overall-concept#location-keys]] is created.
+   3. Each new file chunk is put to the DHT using its particular location key.
 ## Delete
 
 ## Move
