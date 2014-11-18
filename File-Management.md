@@ -8,9 +8,41 @@ The *file management* encapsulates the following operations:
 * [[Share|file-management#share]]
 * [[Unshare|file-management]]
 
+These operations become available for users that have successfully [[logged in|user-management#login]] to the network.
+
 ***
 
 ## Add
+
+With Hive2Hive, files and folders can be added to the network. This means that they get stored in the DHT.
+
+### Adding a File
+
+1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
+  1. The [[File Index|overall-concept#file-index]] is added to the user profile.
+  2. The user profile is put back to the DHT.
+2. A new [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is created.
+3. The file is split up into multiple [[File Chunks|overall-concept#file-chunk]].
+  1. Each file chunk is encrypted with the created [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
+  2. For each file chunk, a random [[Location Key|overall-concept#location-keys]] is created.
+  3. Each file chunk is put to the DHT using its particular location key.
+4. A new [[Meta File|overall-concept#meta-file]] is created.
+  1. The created *File Encryption Public Key* is added to this meta file.
+  2. All created location keys for the file chunks are added to this meta file.
+  3. The meta file is put to the DHT.
+5. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that have access to the file.
+
+### Adding a Folder
+
+Adding a folder is easier than adding a file, because a folder does *not* require a [[Meta File|overall-concept#meta-file]] or [[File Chunks|overall-concept#file-chunk]].
+
+The process for adding a folder includes the following steps:
+
+1. The file size (configurable) is validated.
+2. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
+  1. The [[Folder Index|overall-concept#folder-index]] is added to the user profile.
+  2. The user profile is put back to the DHT.
+3. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that have access to the folder.
 
 ## Delete
 
