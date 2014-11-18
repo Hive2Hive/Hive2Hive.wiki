@@ -26,6 +26,17 @@ The registration process includes the following steps:
 
 ## Unregister
 
+A registered user might want to leave the network and not come back. In this case, the user can be *unregistered*.
+
+This operation has not yet been implemented, but would comprise the following steps:
+
+1. [[Unshare|]] all shared folders.
+2. Remove the [[User Encryption Public Key|security-concepts#user-encryption-public-key]] from the DHT.
+3. Remove the [[User Locations|overall-concept#user-locations]] list from the DHT.
+4. Remove the [[User Profile|overall-concept#user-profile]] from the DHT.
+
+However, in case a user does not unregister from the network but remains absent for long time, the [[Time-To-Live |p2p-concepts#time-to-live-ttl]] (TTL) mechanism will remove all of the user's files, that are not shared, from the network.
+
 ## Login
 
 ## Logout
