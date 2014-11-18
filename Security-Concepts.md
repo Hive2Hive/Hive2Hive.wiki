@@ -52,7 +52,7 @@ Another improvement in protecting the [[User Profile|overall-concept#user-profil
 
 Since different users might want to interact over the network, a mechanism is needed to guarantee a secure connection (e.g., to prevent *Man-In-The-Middle Attacks*) or to encrypt data before it is sent over the network.
 
-Each user owns a personal *User Encryption Key Pair* that is created during the initial [[registration|]] and stored in the [[User Profile|overall-concept#user-profile]].
+Each user owns a personal *User Encryption Key Pair* that is created during the initial [[Registration|user-management#register]] and stored in the [[User Profile|overall-concept#user-profile]].
 
 #### User Encryption Public Key
 
@@ -112,7 +112,7 @@ The message content is symmetrically encrypted with a generated random *initiali
 
 In order to ensure authenticity, data that is stored in the network, as well as messages traversing it, are signed by owner or sender, respectively.
 
-Each user owns a personal *User Authentication Key Pair* that is created during the initial [[registration|]] and stored in the [[User Profile|overall-concept#user-profile]].
+Each user owns a personal *User Authentication Key Pair* that is created during the initial [[Registration|user-management#register]] and stored in the [[User Profile|overall-concept#user-profile]].
 
 This key pair is used for the following:
 * [[Data Authentication|security-concepts#authentication-of-data]] of the [[User Profile|overall-concept#user-profile]].
