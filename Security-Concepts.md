@@ -88,17 +88,19 @@ This file encryption key pair is stored in the [[File Index|overall-concept]] of
 
 #### File Encryption Public Key
 
-In Hive2Hive, the public key of a file's *File Encryption Key Pair* is referred to as *File Encryption Public Key* and is stored in the [[File Index|overall-concept#file-index]] of the file. It is used to encrypt files that will be decrypted with the [[File Encryption Private Key|security-concepts#file-encryption-private-key]].
+In Hive2Hive, the public key of a file's *File Encryption Key Pair* is referred to as *File Encryption Public Key* and is stored in the [[File Index|overall-concept#file-index]] of the file. It is used to encrypt data that will be decrypted with the [[File Encryption Private Key|security-concepts#file-encryption-private-key]].
 
 This key is used for the following:
+* [[Data Encryption|security-concepts#encryption-of-data]] of the [[Meta File|overall-concept#meta-file]] of a file.
 * [[Data Encryption|security-concepts#encryption-of-data]] of all [[File Chunks|overall-concept#file-chunk]] of a file.
 * Serves as [[Location Key|overall-concept#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
 
 #### File Encryption Private Key
 
-In Hive2Hive, the private key of a file's *File Encryption Key Pair* is referred to as *File Encryption Private Key* and is stored in the [[File Index|overall-concept#file-index]] of the file. It is used to decrypt files that was encrypted with the [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
+In Hive2Hive, the private key of a file's *File Encryption Key Pair* is referred to as *File Encryption Private Key* and is stored in the [[File Index|overall-concept#file-index]] of the file. It is used to decrypt data that was encrypted with the [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
 
 This key is used for the following:
+* [[Data Decryption|security-concepts#encryption-of-data]] of the [[Meta File|overall-concept#meta-file]] of a file.
 * [[Data Decryption|security-concepts#encryption-of-data]] of all [[File Chunks|overall-concept#file-chunk]] of a file.
 
 ### Encryption of Data
