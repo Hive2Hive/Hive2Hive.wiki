@@ -23,6 +23,7 @@ The registration process includes the following steps:
 5. The created user locations list is put to the DHT.
 6. A new [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]] is created.
 7. The created [[User Encryption Public Key|security-concepts#user-encryption-public-key]] is put to the DHT.
+8. A new [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]] is created.
 
 ## Unregister
 
