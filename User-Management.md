@@ -40,7 +40,7 @@ However, in case a user does not unregister from the network but remains absent 
 
 ## Login
 
-Users that are [[registered|user-management#register]] to the network can *login* to the network to present themselves as online. This login requires the [[User Credentials|security-concepts#user-credentials]] as parameters.
+Users that are [[registered|user-management#register]] to the network can *login* to the network from one of their [[User Clients|]] and present themselves as *online*. This login requires the [[User Credentials|security-concepts#user-credentials]] as parameters.
 
 Upon successful login, the connected user client is triggered to synchronize its local state with the network. Also, since this client now is online, it is able to receive [[Notifications|messaging#notifications]].
 
@@ -56,3 +56,16 @@ The login process includes the following steps:
 5. If the connecting client is the master client, all [[User Profile Tasks|messaging#user-profile-tasks]] are processed.
 
 ## Logout
+
+A user that is logged in with one of her [[User Clients|]] might want to disconnect the connected client. In this case, the user client can be *logged out*. As soon as all user clients of a user are logged out, the user is presented as *offline*.
+
+A proper logout is referred to as *friendly leave* from the network. (As opposed to *unfreindly leave*.)
+
+In order to detect file changes during the offline phase of a user client, the last synchronized state is persisted on the client’s local disk. This information is considered during the next login.
+
+The logout process includes the following steps:
+
+1. The [[User Locations|overall-concept#user-locations]] list is fetched from the DHT.
+  1. The disconnecting clients' location information is removed from the list.
+2. The [[User Locations|overall-concept#user-locations]] list put to the DHT.
+3. The [[User Client's|]] state is persited on the local disk.
