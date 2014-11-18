@@ -147,7 +147,7 @@ This key pair is used for the following:
 * [[Data Authentication|security-concepts#authentication-of-data]] of the [[User Profile|overall-concept#user-profile]].
 * [[Data Authentication|security-concepts#authentication-of-data]] of the [[User Locations|overall-concept#user-locations]].
 * [[Data Authentication|security-concepts#authentication-of-data]] of the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
-* [[Data Authentication|security-concepts#authentication-of-data]] of private (not [[shared|]]) content, such as [[Meta Files|overall-concept#meta-file]] and [[File Chunks|overall-concept#file-chunk]].
+* [[Data Authentication|security-concepts#authentication-of-data]] of private (not shared) content, such as [[Meta Files|overall-concept#meta-file]] and [[File Chunks|overall-concept#file-chunk]].
 
 #### User Authentication Public Key
 
@@ -172,8 +172,6 @@ By default, the [[User Authentication Key Pair|security-concepts#user-authentica
 Instead, a new key pair, the *Shared Authentication Key Pair*, needs to be created and used for the authentication of the shared content. This applies for both *read/write* and *read-only* [[Access Permissions|]].
 
 This key-pair is used for [[Data Authentication|security-concepts#authentication-of-data]] of:
-* Shared Folders:
-  * [[Meta Folder|overall-concept#meta-folder]]
 * Shared Files:
   * [[Meta File|overall-concept#meta-file]]
   * [[File Chunk|overall-concept#file-chunk]]
