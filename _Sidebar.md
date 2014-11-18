@@ -20,6 +20,7 @@
   * [[P2P Concepts|p2p-concepts]]
   * User Management
     * Register
+    * Unregister
     * Login
     * Logout
   * File Management
@@ -29,6 +30,7 @@
     * Modify
     * Recover
     * Share
+    * Unshare
   * Processes
   * [[Messaging|messaging]]
 
