@@ -11,7 +11,6 @@ To understand how Hive2Hive works under the hood, it is necessary to understand 
 * [[File Management|overall-concept#file-management]]
   * [[File Tree|overall-concept#file-tree]]
     * [[File Index|overall-concept#file-index]]
-      * [[File RSA Key Pair|overall-concept#file-rsa-key-pair]]
       * [[MD5 Version Hash|overall-concept#md5-version-hash]]
     * [[Folder Index|overall-concept#folder-index]]
       * [[Sharer List|overall-concept#sharer-list]]
@@ -54,8 +53,8 @@ Normally, the content keys used in Hive2Hive are hashes of constants, depending 
 
 | **Object** | **Location Key** | **Content Key** | **[[Encryption|security-concepts#encryption]]** |
 |--------|--------------|-------------|------------|
-| [[User Profile|overall-concept#user-profile]] | hash([[User ID, Password, PIN|security-concepts#user-credentials]]) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
-| [[Meta File|overall-concept#meta-file]] | hash(public key) | `META_FILE` | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[User Profile|overall-concept#user-profile]] | hash([[User Credentials|security-concepts#user-credentials]]) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
+| [[Meta File|overall-concept#meta-file]] | hash([[File Encryption Public Key|]]) | `META_FILE` | Hybrid with RSA (2048 bit) and AES (256 bit) |
 | [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | Hybrid with RSA (2048 bit) and AES (256 bit) |
 | [[User Public Key|overall-concept#user-public-key]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_PUBLIC_KEY` | public, not encrypted |
 | [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` | public, not encrypted |
@@ -104,16 +103,8 @@ For every file or folder that gets stored with Hive2Hive, an index is created:
 #### File Index
 
 A *file index* comprises the following:
-* [[Per-file RSA Key Pair|overall-concept#file-key-pair]]
+* [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]]
 * [[MD5 Version Hash|overall-concept#md5-version-hash]]
-
-##### File RSA Key Pair
-
-Each file index contains a per-file [RSA key pair](http://en.wikipedia.org/wiki/RSA_(cryptosystem)) for the encryption.
-
-The *public key* has two functions. It is used to encrypt the file, but also serves as [[Location Key|overall-concept#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
-
-The *private key* is used to decrypt the file.
 
 ##### MD5 Version Hash
 
@@ -122,7 +113,7 @@ Each file index also contains a [MD5 hash](http://en.wikipedia.org/wiki/MD5) of 
 #### Folder Index
 
 In contrast to files, a folder can be shared. Thus, a *folder index* holds the following:
-* Protection Key Pair
+* [[Protection Key Pair|]]
 * [[Sharer List|overall-concept#sharer-list]]
 
 ##### Sharer List
@@ -131,9 +122,11 @@ In order to keep track of all users that share the associated folder, a list of 
 
 ### Meta File
 
-A *meta file* is a separate object in the DHT, stored on a random peer in the DHT. It contains the following meta information about the associated file:
-* RSA Key-Pair
+A *meta file* is a separate object in the DHT. It contains the following meta information about the associated file:
+* [[RSA Key-Pair|]]
 * List of [[File Versions|overall-concept#file-version]]
+
+Deriving the [[Location Key|overall-concept#location-keys]] for a meta file can be achieved by hashing the [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
 
 #### File Version
 
