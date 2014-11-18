@@ -1,3 +1,4 @@
+* Where does the name come from? What about the logo?
 * Is there a demo application?
 * Does Hive2Hive require a GUI?
 * Why is there a distinction between small and large files?
