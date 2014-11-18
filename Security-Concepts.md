@@ -19,6 +19,8 @@ In this section, the most fundamental security concerns and aspects, which are c
   * [[Authentication of Data|security-concepts#authentication-of-data]]
   * [[Authentication of Messages|security-concepts#authentication-of-messages]]
 
+***
+
 ## User Protection
 
 ### User Credentials
@@ -41,6 +43,8 @@ To keep the content of the [[User Profile|overall-concept#user-profile]] private
 #### User Profile Location
 
 Another improvement in protecting the [[User Profile|overall-concept#user-profile]] from unaithorized access is to hide it in the DHT. It should not be possible for an attacker to download and crack a very specific user profile. Therefore, the profile’s location is derived from a hash, out of a combination of all [[User Credentials|security-concepts#user-credentials]]. Doing it this way prevents a potential attacker to attack a specific user and instead can only fetch profiles of random users. However, the cracking of an encrypted user profile of an unknown user would be very improvident.
+
+***
 
 ## Encryption
 
@@ -99,6 +103,8 @@ All [[messages|messaging]] in Hive2Hive are encrypted in a hybrid manner.
 * RSA, 2048 bit key length
 
 The message content is symmetrically encrypted with a generated random *initialization vector* (IV) and a generated AES key. Then, these two encryption parameters are asymmetrically encrypted with the RSA public key of the receiver.
+
+***
 
 ## Authentication
 
