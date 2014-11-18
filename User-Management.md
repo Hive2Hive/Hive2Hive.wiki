@@ -52,6 +52,7 @@ The login process includes the following steps:
   1. The connecting clients' location information is added to the list.
   2. Possible *unfriendly leaves* of other user clients are detected.
   3. It's evaluated whether the connecting user client is the [[Master Client|]].
+  4. The user locations list is put back to the DHT.
 4. [[File Synchronization|]] takes place.
 5. If the connecting user client is the master client, all [[User Profile Tasks|messaging#user-profile-tasks]] are processed.
 
@@ -67,5 +68,5 @@ The logout process includes the following steps:
 
 1. The [[User Locations|overall-concept#user-locations]] list is fetched from the DHT.
   1. The disconnecting clients' location information is removed from the list.
-2. The [[User Locations|overall-concept#user-locations]] list put to the DHT.
-3. The [[User Client's|]] state is persited on the local disk.
+  2. The user locations list is put back to the DHT.
+2. The [[User Client's|]] state is persited on the local disk.
