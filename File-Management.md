@@ -1,9 +1,9 @@
 The *file management* encapsulates the following operations:
 
 * [[Add|file-management#add]]
+* [[Modify|file-management#modify]]
 * [[Delete|file-management#delete]]
 * [[Move|file-management#move]]
-* [[Modify|file-management#modify]]
 * [[Recover|file-management#recover]]
 * [[Share|file-management#share]]
 * [[Unshare|file-management]]
@@ -44,11 +44,13 @@ The process for adding a folder includes the following steps:
   2. The user profile is put back to the DHT.
 3. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that have access to the folder.
 
+## Modify
+
+Hive2Hive supports file versioning, meaning that multiple versions of a file can be stored in the network. Once a file is [[added|user-management#add]] to the network, it can be updated according to the file modifications on the local disk.
+
 ## Delete
 
 ## Move
-
-## Modify
 
 ## Recover
 
