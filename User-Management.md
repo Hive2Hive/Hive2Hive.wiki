@@ -31,7 +31,7 @@ A registered user might want to leave the network and not come back. In this cas
 
 This operation has not yet been implemented, but would comprise the following steps:
 
-1. [[Unshare|]] all shared folders.
+1. [[Unshare|file-management#unshare]] all shared folders.
 2. Remove the [[User Encryption Public Key|security-concepts#user-encryption-public-key]] from the DHT.
 3. Remove the [[User Locations|overall-concept#user-locations]] list from the DHT.
 4. Remove the [[User Profile|overall-concept#user-profile]] from the DHT.
@@ -39,5 +39,20 @@ This operation has not yet been implemented, but would comprise the following st
 However, in case a user does not unregister from the network but remains absent for long time, the [[Time-To-Live |p2p-concepts#time-to-live-ttl]] (TTL) mechanism will remove all of the user's files, that are not shared, from the network.
 
 ## Login
+
+Users that are [[registered|user-management#register]] to the network can *login* to the network to present themselves as online. This login requires the [[User Credentials|security-concepts#user-credentials]] as parameters.
+
+Upon successful login, the connected user client is triggered to synchronize its local state with the network. Also, since this client now is online, it is able to receive [[Notifications|messaging#notifications]].
+
+The login process includes the following steps:
+
+1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
+2. A new [[Client Session|]] is created.
+3. The [[User Locations|overall-concept#user-locations]] list is fetched from the DHT.
+  1. The connecting clients' location information is added to the list.
+  2. Possible *unfriendly leaves* of other clients of the same user are detected.
+  3. It's evaluated whether the connecting client is the [[Master Client|]].
+4. [[File Synchronization|]] takes place.
+5. If the connecting client is the master client, all [[User Profile Tasks|messaging#user-profile-tasks]] are processed.
 
 ## Logout
