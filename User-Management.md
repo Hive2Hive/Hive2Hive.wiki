@@ -50,10 +50,10 @@ The login process includes the following steps:
 2. A new [[Client Session|]] is created.
 3. The [[User Locations|overall-concept#user-locations]] list is fetched from the DHT.
   1. The connecting clients' location information is added to the list.
-  2. Possible *unfriendly leaves* of other clients of the same user are detected.
-  3. It's evaluated whether the connecting client is the [[Master Client|]].
+  2. Possible *unfriendly leaves* of other user clients are detected.
+  3. It's evaluated whether the connecting user client is the [[Master Client|]].
 4. [[File Synchronization|]] takes place.
-5. If the connecting client is the master client, all [[User Profile Tasks|messaging#user-profile-tasks]] are processed.
+5. If the connecting user client is the master client, all [[User Profile Tasks|messaging#user-profile-tasks]] are processed.
 
 ## Logout
 
