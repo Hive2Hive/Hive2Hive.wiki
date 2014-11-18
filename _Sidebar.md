@@ -23,14 +23,14 @@
     * [[Unregister|user-management#unregister]]
     * [[Login|user-management#login]]
     * [[Logout|user-management#logout]]
-  * File Management
-    * Add
-    * Delete
-    * Move
-    * Modify
-    * Recover
-    * Share
-    * Unshare
+  * [[File Management|file-management]]
+    * [[Add|file-management#add]]
+    * [[Delete|file-management#delete]]
+    * [[Move|file-management#move]]
+    * [[Modify|file-management#modify]]
+    * [[Recover|file-management#recover]]
+    * [[Share|file-management#share]]
+    * [[Unshare|file-management]]
   * Processes
   * [[Messaging|messaging]]
 
