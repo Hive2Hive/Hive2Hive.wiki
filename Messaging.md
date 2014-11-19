@@ -9,16 +9,18 @@ Both types of messages are [[encrypted|security-concepts#encryption-of-messages]
 
 ## Notifications
 
-For the fast and efficient synchronization of currently online clients, the clients push updates using direct messages. These messages are called notifications.
+For the direct and fast synchronization between currently online [[User Clients|p2p-concepts#user-client]], so-called *notifications* are used.
 
-The procedure is shown with an example in the figure, where Alice wants to send a message to Bob.
+**Example**
 
-1. Alice gets Bob’s [[User Public Key|overall-concept#user-public-key]] from the DHT.
-2. Then, the [[User Locations|overall-concept#user-locations]] of Bob are read. In this case, Bob currently has only one client online.
-3. Alice encrypts the message with Bob’s public key, signs it with her own private key and sends it to Bob’s client.
-4. Before decrypting and executing the message with his own private key, Bob checks Alice’s signature with aid of her [[User Public Key|overall-concept#user-public-key]].
+Alice wants to send a notification to Bob.
 
 ![Notification Mechanism](http://hive2hive.com/wp-content/uploads/2013/12/MessagingExample.png)
+
+1. Alice gets Bob’s [[User Public Key|overall-concept#user-public-key]] from the DHT.
+2. Then, she reads Bob's [[User Locations|overall-concept#user-locations]]. In this case, only one of Bob's [[User Clients|p2p-concepts#user-client]] is online.
+3. Alice encrypts the notification with Bob’s [[User Encryption Public Key|security-concepts#user-encryption-public-key]], signs it with her own [[User Authentication Private Key|security-concepts#user-authentication-private-key]] and sends it to Bob’s user client.
+4. After the authentication verification with Alice's [[User Authentication Public Key|security-concepts#user-authentication-public-key]], Bob decrypts the notification with his [[User Encryption Private Key|security-concepts#user-encryption-private-key]].
 
 ## User Profile Tasks
 
