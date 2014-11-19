@@ -23,7 +23,7 @@ To understand how Hive2Hive works under the hood, it is necessary to understand 
 
 ## Distributed Hash Table (DHT)
 
-Hive2Hive relies on modern *peer-to-peer* (P2P) technology that is implemented by [TomP2P](https://github.com/tomp2p/TomP2P), the most advanced open-source DHT.
+Hive2Hive relies on modern *peer-to-peer* (P2P) technology that is implemented by [[TomP2P|p2p-concepts#tomp2p2]], the most advanced open-source DHT.
 
 A DHT is a so-called overlay network. A computer can join this overlay network; it is then a peer (or node) of the DHT. All peers together form a ring (or a tree). In a DHT, every node receives an ID (within the namespace of the DHT), which is used to find and locate peers. Data can now be stored in the DHT in a distributed manner, by randomly asking peers to store it. Thus, every peer can store and retrieve data from other peers. 
 
