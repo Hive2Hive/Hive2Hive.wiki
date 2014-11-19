@@ -178,21 +178,21 @@ Also, to keep proper [[Access Permissions|file-management#access-permissions]], 
 This operation has not yet been implemented, but would comprise the following steps:
 
 1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
-  1. The [[Folder Index|]] of the shared folder is looked up in the [[File Tree|]].
-  2. All [[File Indices|]] of this folder index are looked up.
+  1. The [[Folder Index|overall-concept#folder-index]] of the shared folder is looked up in the [[File Tree|overall-concept#file-tree]].
+  2. All [[File Indices|overall-concept#file-index]] of this folder index are looked up.
   3. Remove the unshared users from the [[Sharer List|overall-concept#sharer-list]].
   4. Put the user profile back to the DHT.
 2. A new [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is created.
 3. A new [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]] is created.
 4. For each file in the shared folder:
-  1. The [[Meta File|]] is fetched from the DHT, using the respective file index as [[Location Key|]].
-    1. For each [[File Version|]] in the meta file:
-      1. Re-encrypt all [[File Chunks|]] using the created [[File Encryption Public Key|]].
-      2. Re-authenticate all file chunks using the created [[File Authentication Private Key|]].
+  1. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT, using the respective file index as [[Location Key|overall-concept#location-keys]].
+    1. For each [[File Version|overall-concept#file-version]] in the meta file:
+      1. Re-encrypt all [[File Chunks|overall-concept#file-chunk]] using the created [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
+      2. Re-authenticate all file chunks using the created [[File Authentication Private Key|security-concepts#file-authentication-private-key]].
   2. Replace the old [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] with the created, new one.
   3. Replace the old [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]] with the created, new one.
-  4. Re-encrypt the meta file using the created [[File Encryption Public Key|]].
-  5. Re-authenticate the meta file using the created [[File Authentication Public Key|]].
+  4. Re-encrypt the meta file using the created [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
+  5. Re-authenticate the meta file using the created [[File Authentication Private Key|security-concepts#file-authentication-private-key]].
   6. Put the meta file back to the DHT.
 5. A [[Notification|messaging#notifications]] is sent to [[User Clients|p2p-concepts#user-client]] that:
   * had already access to the shared folder. (Update of [[Sharer List|overall-concept#sharer-list]].)
