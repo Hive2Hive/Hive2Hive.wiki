@@ -185,7 +185,7 @@ Because *put* and *get* operations in a DHT are public, a major problem in P2P s
 
 This mechanism allows a user to sign data objects with her [[User Authentication Private Key|security-concepts#user-authentication-private-key]] when they are put to the DHT the first time. The next time any user tries to modify a data object, the correct [[User Authentication Public Key|security-concepts#user-authentication-public-key]] must be provided. Thus, only users owning the correct key are able to modify the corresponding content.
 
-As long as the DHT location (composed out of [[Location Key|overall-concept#location-keys]], [[Content Key|overall-concept#content-keys]] and [[Domain Key|]]) has not yet been allocated, it can be used.
+As long as the DHT location has not yet been allocated, it can be used.
 
 ### Authentication of Messages
 
