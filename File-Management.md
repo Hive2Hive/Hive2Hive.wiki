@@ -10,6 +10,7 @@ The *file management* encapsulates the following operations:
   * [[Deleting a Folder|file-management#deleting-a-folder]]
 * [[Move|file-management#move]]
 * [[Share|file-management#share]]
+  * [[Access Permissions|file-management#access-permissions]]
 * [[Unshare|file-management]]
 
 These operations become available for users that have successfully [[logged in|user-management#login]] to the network.
@@ -136,5 +137,21 @@ The move process includes the following steps:
  all  that have access to the file.
 
 ## Share
+
+Folders that have been [[added|file-management#add]] to the network can be *shared* with other users. Only whole folders can be shared. The sharing includes all [[File Versions|overall-concept#file-version]] of the files in the shared folder.
+
+Hive2Hive supports different [[Access Permissions|file-management#access-permissions]] when sharing folders.
+
+### Access Permissions
+
+Hive2Hive supports the distribution of different [[Access Permissions|file-management#access-permissions]] to various users when [[sharing|file-management#share]] folders.
+
+**Read/Write Access**
+
+This access permission allows a user to read from and write to ([[modify|file-management#modify]]) the files in a shared folder. Furthermore, it grants the right to invite or kick other users.
+
+**Read-Only Access**
+
+This access permission allows a user only to read from the files in a shared folder.
 
 ## Unshare
