@@ -1,8 +1,8 @@
 In order to improve the stability and performance of the Hive2Hive library, some optimizations have been built-in.
 
 * [[Concurrency|optimizations#concurrency]]
+  * [[User Profile Concurrency|optimizations#user-profile-concurrency]]
 * [[Caching|optimizations#caching]]
-  * [[User Profile Caching|optimizations#user-profile-caching]]
   * [[User Encryption Public Key Caching|optimizations#user-encryption-public-key-caching]]
 
 ***
@@ -13,19 +13,23 @@ Some operations in the [[User Management|user-management]] and [[File Management
 * Key Pair Generation
 * Network Latency
 
-For this reason, all operations are executed in an asynchronous manner such that they can be run in parallel. Furthermore, each operation is compound using process components of the [[Hive2Hive Process Framework|processes]]. This allows to fine-tune the concurrency of process-internal steps even more.
+For this reason, all operations are executed in an *asynchronous* manner such that they can be run in parallel. Furthermore, each operation is compound using process components of the [[Hive2Hive Process Framework|processes]]. This allows to fine-tune the concurrency of process-internal steps even more.
+
+### User Profile Concurrency
+
+The [[User Profile|overall-concept#user-profile]] is used by most [[User Management|user-management]] and [[File Management|file-management]] operations. Since these operations may be executed [[concurrently|optimizations#concurrency]], race-conditions may appear between these operations.
+
+As a solution, for each [[User Client|p2p-concepts#user-client]], a local manager fetches the user profile from the DHT and distributes it to the requesting processes. These processes can request two different access requests: *read/write* and *read-only*. These requests are governed in two different queues by this local manager:
+* **Qw** - Queue for user profile *read/write* requests.
+* **Qr** - Queue for user profile *read-only* requests.
+
+Of course, processes that solely require read-only access can be serverd in parallel. Processes that require read-write access have to be treated one after another. Write requests have a higher priority, because they involve a fetch of the most up-to-date user profile from the DHT. This updated profile can then also be distributed to the lower priority read-only requesters. As soon as all processes have finished their operations on the user profile, the manager puts it back to the DHT.
+
+Since this user profile manager is per-[[User Client|p2p-concepts#user-client]], this optimization does not solve concurrency issues that come from multiple user client requests.
 
 ## Caching
 
 Oftentimes, some data objects have to be fetched from the DHT for more than only one operation. Instead of *getting* and *putting* such objects multiple times, they get cached locally instead.
-
-### User Profile Caching
-
-As mentioned above, all operations can run in parallel. Race-conditions of one process overwriting the other processes changes were detected soon. Although the concurrency handling described here is elaborate and trustworthy, such errors slow down the execution of processes dramatically because processes need to rollback and restart.
-Most of the processes require to read and / or modify the UserProfile. As a solution, a central and process-overreaching mechanism to fetch and modify the UserProfile by multiple processes was built. Requests for read-only or read-and-writes can be made, which are queued in two separate queues: Qw for write-requests and Qr for read-only requests. It is allowed that multiple processes can read the profile in parallel, thus they can be served at the same time. Allowing multiple processes to modify the UserProfile simultaneously leads to race-conditions and inconsistencies. Thus, a request for a change blocks until the change has been made (or the maximum allowed modification time expired). As soon as the process releases the lock, the changes are applied and uploaded and the processing of the queues can be continued and waiting processes are served with the updated profile.
-Qw has a higher priority than Qr because every write-request includes a fetch of the newest profile from the DHT, which is then modified. After this fetch, not only the foremost process in Qw, but all processes in Qr can be served with the fetched and yet unmodified profile.
-Each node in the network has an own local UserProfile manager and concurrency issues among multiple peers is not reduced. However concurrency within a peer is eliminated.
-This UserProfile manager not only speeds up the processes because version conflicts are omitted, but also improves the network efficiency. The UserProfile does not have to be fetched by every process that tries to read it, but only once by the UserProfile manager, which then distributes it among the waiting processes.
 
 ### User Encryption Public Key Caching
 
