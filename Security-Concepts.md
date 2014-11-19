@@ -114,14 +114,14 @@ Currently, the Hive2Hive library discriminates the following encryption modes:
 
 Hybrid encryption is recommended for large data as it improves the encryption/decryption time by a factor of *~1000*. First, the content is symmetrically encrypted with a generated random *initialization vector* (IV) and a generated AES key. Then, these two encryption parameters are asymmetrically encrypted with the RSA public key.
 
-| **Object** | **[[Location Key|overall-concept#location-keys]]** | **[[Content Key|overall-concept#content-keys]]** | Encryption |
-|--------|--------------|-------------|------------|
-| [[User Profile|overall-concept#user-profile]] | hash([[User Credentials|security-concepts#user-credentials]]) | `USER_PROFILE` | Symmetric with password and pin (256 bit) |
-| [[Meta File|overall-concept#meta-file]] | hash([[File Encryption Public Key|security-concepts#file-encryption-public-key]]) | `META_FILE` | Hybrid with RSA (2048 bit) and AES (256 bit) |
-| [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | Hybrid with RSA (2048 bit) and AES (256 bit) |
-| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_PUBLIC_KEY` | public, not encrypted |
-| [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` | public, not encrypted |
-| [[User Profile Task|messaging#user-profile-tasks]] | hash([[User ID|security-concepts#user-credentials]]) | timestamp | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| **Object** | **Encryption** |
+|------------|----------------|
+| [[User Profile|overall-concept#user-profile]] |  Symmetric with password and pin (256 bit) |
+| [[Meta File|overall-concept#meta-file]] | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[File Chunk|overall-concept#file-chunk]] | Hybrid with RSA (2048 bit) and AES (256 bit) |
+| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | public, not encrypted |
+| [[User Locations|overall-concept#user-locations]] | public, not encrypted |
+| [[User Profile Task|messaging#user-profile-tasks]] | Hybrid with RSA (2048 bit) and AES (256 bit) |
 
 ### Encryption of Messages
 
