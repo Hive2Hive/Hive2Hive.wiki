@@ -26,7 +26,7 @@ It may happen that no client of a given user is online. Thus, the user's [[User 
 
 When a sending user (A) wants a receiving user (B) to modify her private [[User Profile|overall-concept#user-profile]], but the receiving user currently has no online client, the sending user cannot *send* a message. Instead, the sender can *put* a user profile task to a specific other peer (C).
 
-Deriving the [[Location Key|overall-concept#location-keys]] of this other peer (C) in the receivers (B) stead can be achieved by hashing the User ID.
+Deriving the [[Location Key|p2p-concepts#location-keys]] of this other peer (C) in the receivers (B) stead can be achieved by hashing the User ID.
 
 As soon as the receiving user (B) logs in to the network, it checks, fetches and processes the task queue stored on peer (C).
 
