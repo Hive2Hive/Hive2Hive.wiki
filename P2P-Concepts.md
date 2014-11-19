@@ -6,8 +6,6 @@
 
 ### Client Session
 
-## Versioning & Conflict Management (vDHT)
-
 ## Replication
 
 In a DHT, all data is spread over the network. On each participating peer, some storage space is used to store (foreign) data. Since a peer-to-peer network has to deal with churn (i.e., high fluctuation of online/offline switches), that data needs to be *replicated* on multiple peers. This is due to the replication factor that typically is between 3 and 6. Hive2Hive allows to configure this replication factor.
