@@ -39,7 +39,7 @@ A user profile holds the following information:
 * [[User ID|security-concepts#user-credentials]]
 * [[User Encryption Key Pair|security-concepts#user-encryption-key-pair]]
 * [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]]
-* [[File Index Tree|overall-concept#file-tree]]
+* [[File Tree|overall-concept#file-tree]]
 
 Although the user profile itself must remain private, the user ID can be made public, e.g., to retrieve invitations.
 
