@@ -11,7 +11,7 @@ The *file management* encapsulates the following operations:
 * [[Move|file-management#move]]
 * [[Share|file-management#share]]
   * [[Access Permissions|file-management#access-permissions]]
-* [[Unshare|file-management]]
+* [[Unshare|file-management#unshare]]
 
 These operations become available for users that have successfully [[logged in|user-management#login]] to the network.
 
