@@ -134,8 +134,6 @@ The move process includes the following steps:
   * had access to the old location, but don't have access to the new location. ([[Deletion|file-management#delete]] request.)
   * didn't have access to the old location, but have access to the new location. ([[Addition|file-management#add]] request.)
 
- all  that have access to the file.
-
 ## Share
 
 Folders that have been [[added|file-management#add]] to the network can be *shared* with other users. Only whole folders can be shared. The sharing includes all [[File Versions|overall-concept#file-version]] of the files in the shared folder.
