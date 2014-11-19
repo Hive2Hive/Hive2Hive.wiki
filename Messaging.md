@@ -5,6 +5,8 @@ Hive2Hive discriminates between two different types of *messages*:
 
 Both types of messages are [[encrypted|security-concepts#encryption-of-messages]] and [[authenticated|security-concepts#authentication-of-messages]].
 
+***
+
 ## Notifications
 
 For the fast and efficient synchronization of currently online clients, the clients push updates using direct messages. These messages are called notifications.
