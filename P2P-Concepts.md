@@ -20,12 +20,12 @@ Hive2Hive makes use of the location-, content- and version key dimensions.
 
 | **Object** | **[[Location Key|p2p-concepts#location-keys]]** | **[[Content Key|p2p-concepts#content-keys]]** | **[[Version Key|p2p-concepts#version-keys]]** |
 |------------|------------------|-----------------|-----------------|
-| [[User Profile|overall-concept#user-profile]] | hash([[User Credentials|security-concepts#user-credentials]]) | `USER_PROFILE` | no versioning |
-| [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` | no versioning |
-| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_PUBLIC_KEY` | no versioning |
-| [[User Profile Task|messaging#user-profile-tasks]] | hash([[User ID|security-concepts#user-credentials]]) | timestamp | no versioning |
-| [[Meta File|overall-concept#meta-file]] | hash([[File Encryption Public Key|security-concepts#file-encryption-public-key]]) | `META_FILE` | no versioning |
-| [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | version counter |
+| [[User Profile|overall-concept#user-profile]] | hash([[User Credentials|security-concepts#user-credentials]]) | `USER_PROFILE` | no version control |
+| [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` | no version control |
+| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_PUBLIC_KEY` | no version control|
+| [[User Profile Task|messaging#user-profile-tasks]] | hash([[User ID|security-concepts#user-credentials]]) | timestamp | no version control |
+| [[Meta File|overall-concept#meta-file]] | hash([[File Encryption Public Key|security-concepts#file-encryption-public-key]]) | `META_FILE` | no version control |
+| [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | timestamp + hash(file chunk) |
 
 ### Location Keys
 
@@ -55,7 +55,7 @@ In Hive2Hive, such content keys are used to distinguish data objects that are st
 
 The *version key* is the fourth key dimension considered in the [[TomP2P|p2p-concepts#tomp2p]] DHT routing. It allows to store multiple versions of data objects under the same [[Content Key|p2p-concepts#domain-keys]]), each having a different version key.
 
-In Hive2Hive, these version keys are used to implement the [[Versioning & Conflict Management|versioning-&-conflict-management]] of [[File Chunks|overall-concept#file-chunk]].
+In Hive2Hive, these version keys consist of a timestamp and a hash over the data to be put. They are used to implement the [[Versioning & Conflict Management|versioning-&-conflict-management]] of [[File Chunks|overall-concept#file-chunk]].
 
 ## Replication
 
