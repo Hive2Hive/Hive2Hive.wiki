@@ -48,7 +48,23 @@ The graphic depicts the state transitions that are valid for all `IProcessCompon
 
 ![Process States](http://hive2hive.com/wp-content/uploads/2014/11/Process-States-v2.png)
 
+
+| **Process State** | **Description**|
+|-------------------|----------------|
+| `READY` | Represents an `IProcessComponent` that is ready to be executed. |
+| `EXECUTING` | Represents an `IProcessComponent` that is currently being executed. |
+| `EXECUTION_SUCCEEDED` | Represents an `IProcessComponent` that has executed successfully. |
+| `EXECUTION_FAILED` | Represents an `IProcessComponent` that has executed unsuccessfully due to cancellation or a failure. |
+| `ROLLBACKING` | Represents an `IProcessComponent` that is currently being rolled back. |
+| `ROLLBACK_SUCCEEDED` | Represents an `IProcessComponent` that has rolled back successfully. |
+| `ROLLBACK_FAILED` | Represents an `IProcessComponent` that has rolled back unsuccessfully due to a failure. |
+| `PAUSED`| Represents an `IProcessComponent` that is currently paused, whether it is executing or rolling back. |
+
 ## Execution and Rollback
+
+## Process Listeners
+
+
 
 ***
 
