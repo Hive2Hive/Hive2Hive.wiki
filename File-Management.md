@@ -1,8 +1,12 @@
 The *file management* encapsulates the following operations:
 
 * [[Add|file-management#add]]
+  * [[Adding a File|file-management#adding-a-file]]
+  * [[Adding a Folder|file-management#adding-a-folder]]
 * [[Modify|file-management#modify]]
 * [[Delete|file-management#delete]]
+  * [[Deleting a File|file-management#deleting-a-file]]
+  * [[Deleting a Folder|file-management#deleting-a-folder]]
 * [[Move|file-management#move]]
 * [[Recover|file-management#recover]]
 * [[Share|file-management#share]]
@@ -14,12 +18,14 @@ These operations become available for users that have successfully [[logged in|u
 
 ## Add
 
-With Hive2Hive, files and folders can be added to the network. This means that they get stored in the DHT.
+With Hive2Hive, files and folders can be *added* to the network. This means that they get stored in the DHT.
 
 ### Adding a File
 
+The process for adding a file includes the following steps:
+
 1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
-  1. The [[File Index|overall-concept#file-index]] is added to the user profile.
+  1. The [[File Index|overall-concept#file-index]] is added to the [[File Tree|overall-concept#file-tree]] in the user profile.
   2. The user profile is put back to the DHT.
 2. A new [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is created.
 3. The file is split up into multiple [[File Chunks|overall-concept#file-chunk]].
@@ -40,13 +46,13 @@ The process for adding a folder includes the following steps:
 
 1. The file size (configurable) is validated.
 2. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
-  1. The [[Folder Index|overall-concept#folder-index]] is added to the user profile.
+  1. The [[Folder Index|overall-concept#folder-index]] is added to the [[File Tree|overall-concept#file-tree]] in the user profile.
   2. The user profile is put back to the DHT.
 3. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that have access to the folder.
 
 ## Modify
 
-Hive2Hive supports file versioning, meaning that multiple versions of a file can be stored in the network. Once a file is [[added|user-management#add]] to the network, it can be updated according to the file modifications on the local disk. Such modifications can only be made to files, because folders don't have a version history.
+Hive2Hive supports file versioning, meaning that multiple [[File Versions|overall-concept#file-version]] of a file can be stored in the network. Once a file is [[added|user-management#add]] to the network, it can be *modified* according to the file modifications on the local disk. Such modifications can only be made to files, because folders don't have a version history.
 
 The modify process includes the following steps:
 
@@ -64,6 +70,31 @@ The modify process includes the following steps:
 For files that are stored to the DHT, the *maximum number of versions* and the *maximum number of bytes* can be configured. Together, these two values are used to determine the amount of space a file, with all its versions, can fill. In case this space is used up, old [[File Versions|overall-concept#file-version]] are removed from the [[Meta File|overall-concept#meta-file]] and the DHT.
 
 ## Delete
+
+Files and folders that have been [[added|file-management#add]] to the network can also be *deleted* from the network. This means that they get removed from the DHT. This deletion operation includes all [[File Versions|overall-concept#file-version]] of a file and is irreversible.
+
+### Deleting a File
+
+The process for deleting a file includes the following steps:
+
+1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
+  1. The [[File Index|overall-concept#file-index]] is removed from the [[File Tree|overall-concept#file-tree]] in the user profile.
+  2. The user profile is put back to the DHT.
+2. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT.
+  1. For each [[File Version|overall-concept#file-version]], all [[File Chunks|overall-concept#file-chunk]] are removed from the DHT.
+  2. The meta file is removed from the DHT.
+3. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that had access to the file.
+
+### Deleting a Folder
+
+Deleting a folder is easier than deleting a file, because a folder does *not* require a [[Meta File|overall-concept#meta-file]] or [[File Chunks|overall-concept#file-chunk]].
+
+The process for deleting a folder includes the following steps:
+
+1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
+  1. The [[Folder Index|overall-concept#folder-index]] is removed from the [[File Tree|overall-concept#file-tree]] in the user profile.
+  2. The user profile is put back to the DHT.
+3. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that had access to the folder.
 
 ## Move
 
