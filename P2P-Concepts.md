@@ -73,11 +73,11 @@ The *time-to-live* concept helps to keep the network clean in the long-run. Cont
 
 ### User Client
 
-A so-called *user client* refers to one of a user's machines in the network. This terminology is required because Hive2Hive allows users to use multiple client machines simultaneously. These different machines represent different peers, with a different peer IDs, in the network. Each peer is responsible for another key-range in the [[DHT|overall-concept#distributed-hash-table-dht]].
+A so-called *user client* refers to one of a user's machines in the network. This terminology is required because Hive2Hive allows users to use multiple client machines simultaneously. These different machines represent different peers, with different peer IDs, in the network. Each peer is responsible for another key-range in the [[DHT|overall-concept#distributed-hash-table-dht]].
 
 #### Master Client
 
-The *master client* refers to the *main* [[User Clients|p2p-concepts#user-client]] in the network. Normally, this is just the first client that joined. Upon *friendly leave* another user user client becomes the master client. In case of an *unfriendly leave* the remaining user clients need to elect a new master client.
+The *master client* refers to the *main* [[User Clients|p2p-concepts#user-client]] in the network. Normally, this is just the first client that joined. Upon *friendly leave*, another user user client becomes the master client. In case of an *unfriendly leave*, the remaining user clients detect the absence of a master client because it cannot be contacted anymore. The selection of a new master client is implicit: The user client with the smallest peer ID becomes the new master client.
 
 The master client is responsible for the following:
 * Processing the [[User Profile Task|messaging#user-profile-tasks]] queue.
