@@ -69,6 +69,27 @@ The modify process includes the following steps:
 
 For files that are stored to the DHT, the *maximum number of versions* and the *maximum number of bytes* can be configured. Together, these two values are used to determine the amount of space a file, with all its versions, can fill. In case this space is used up, old [[File Versions|overall-concept#file-version]] are removed from the [[Meta File|overall-concept#meta-file]] and the DHT.
 
+## Recover
+
+Hive2Hive supports file versioning, meaning that multiple [[File Versions|overall-concept#file-version]] of a file can be stored in the network. Once a file has been [[modified|user-management#modify]], it can be *recovered*, meaning that an older file version is fetched from the network. Such modifications can only be made to files, because folders don't have a version history.
+
+Recovering an old file version does not overwrite the newest version on the local disk, but creates a new file with a predefined suffix to indicate that it is a recovered file.
+
+Files that have previously been [[deleted|file-management#delete]] cannot be recovered, because the deletion operation includes all file versions.
+
+The recover process includes the following steps:
+
+1. The [[User Profile|overall-concept#user-profile]] us fetched from the DHT.
+  1. The file's [[File Index|overall-concept#file-index]] in looked up in the [[File Tree|overall-concept#file-tree]].
+  2. The [[Location Key|overall-concept#location-keys]] for the [[Meta File|overall-concept#meta-file]] is taken from this [[File Index|overall-concept#file-index]].
+  3. The user profile is put back to the DHT.
+2. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT.
+  1. All [[File Chunks|overall-concept#file-chunk]] of the recovered [[File Version|overall-concept#file-version]] are fetched from the DHT.
+  2. The meta file is put back to the DHT.
+3. The recovered file version is resembled from its [[File Chunks|overall-concept#file-chunk]].
+4. A new name is created for the recovered file.
+5. The recovered file version is [[added|file-management#add]] to the DHT, using the created name.
+
 ## Delete
 
 Files and folders that have been [[added|file-management#add]] to the network can also be *deleted* from the network. This means that they get removed from the DHT. This deletion operation includes all [[File Versions|overall-concept#file-version]] of a file and is irreversible.
@@ -97,8 +118,6 @@ The process for deleting a folder includes the following steps:
 3. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that had access to the folder.
 
 ## Move
-
-## Recover
 
 ## Share
 
