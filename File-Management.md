@@ -169,6 +169,31 @@ This access permission allows a user only to read from the files in a shared fol
 
 ## Unshare
 
-Folders that have been [[shared|file-management#share]] with other users can also be *unshared*. Only whole folders can be unshared. The unsharing includes all [[File Versions|overall-concept#file-version]] of the files in the unshared folder.
+Folders that have been [[shared|file-management#share]] with other users can also be *unshared* with all or just some users. Only whole folders can be unshared. The unsharing includes all [[File Versions|overall-concept#file-version]] of the files in the unshared folder.
+
+So as to keep the privacy, the respective folder and its enclosing content must be protected with a new [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]]. Otherwise, users that left the shared folder would still be able to decrypt it.
+
+Also, to keep proper [[Access Permissions|file-management#access-permissions]], the respective folder and its enclosing content must be protected with a new [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]]. Otherwise, users with *read/write* access that left the shared folder would still be able to modify it.
 
 This operation has not yet been implemented, but would comprise the following steps:
+
+1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
+  1. The [[Folder Index|]] of the shared folder is looked up in the [[File Tree|]].
+  2. All [[File Indices|]] of this folder index are looked up.
+  3. Remove the unshared users from the [[Sharer List|overall-concept#sharer-list]].
+  4. Put the user profile back to the DHT.
+2. A new [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is created.
+3. A new [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]] is created.
+4. For each file in the shared folder:
+  1. The [[Meta File|]] is fetched from the DHT, using the respective file index as [[Location Key|]].
+    1. For each [[File Version|]] in the meta file:
+      1. Re-encrypt all [[File Chunks|]] using the created [[File Encryption Public Key|]].
+      2. Re-authenticate all file chunks using the created [[File Authentication Private Key|]].
+  2. Replace the old [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] with the created, new one.
+  3. Replace the old [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]] with the created, new one.
+  4. Re-encrypt the meta file using the created [[File Encryption Public Key|]].
+  5. Re-authenticate the meta file using the created [[File Authentication Public Key|]].
+  6. Put the meta file back to the DHT.
+5. A [[Notification|messaging#notifications]] is sent to [[User Clients|p2p-concepts#user-client]] that:
+  * had already access to the shared folder. (Update of [[Sharer List|overall-concept#sharer-list]].)
+  * are unshared from the folder. ([[Deletion|file-management#delete]] request.)
