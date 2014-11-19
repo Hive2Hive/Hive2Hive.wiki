@@ -1,4 +1,11 @@
-Table
+* [[TomP2P|p2p-concepts#tomp2p]]
+  * [[Location Keys|p2p-concepts#location-keys]]
+  * [[Domain Keys|p2p-concepts#domain-keys]]
+  * [[Content Keys|p2p-concepts#content-keys]]
+  * [[Version Keys|p2p-concepts#version-keys]]
+* [[Hive2Hive Key Mapping|p2p-concepts#hive2hive-key-mapping]]
+* [[Replication|p2p-concepts#replication]]
+* [[Time-to-Live|p2p-concepts#time-to-live-ttl]]
 
 ***
 
@@ -34,7 +41,7 @@ Normally, the content keys used in Hive2Hive are hashes of constants, depending 
 
 ### Version Keys
 
-### Hive2Hive Storage Mapping
+## Hive2Hive Key Mapping
 
 | **Object** | **Location Key** | **Content Key** | **[[Encryption|security-concepts#encryption]]** |
 |--------|--------------|-------------|------------|
