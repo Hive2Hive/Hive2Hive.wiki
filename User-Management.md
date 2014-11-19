@@ -47,7 +47,7 @@ Upon successful login, the connected user client is triggered to synchronize its
 The login process includes the following steps:
 
 1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
-2. A new [[Client Session|p2p-concept#client-session]] is created.
+2. A new [[Client Session|p2p-concepts#client-session]] is created.
 3. The [[User Locations|overall-concept#user-locations]] list is fetched from the DHT.
   1. The connecting clients' location information is added to the list.
   2. Possible *unfriendly leaves* of other user clients are detected.
