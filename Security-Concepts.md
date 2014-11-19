@@ -195,4 +195,4 @@ As long as the DHT location has not yet been allocated, it can be used.
 
 All messages that traverse the network are signed beforehand. The signature is done using the [[User Authentication Private Key|security-concepts#user-authentication-private-key]] of the sending user. The receiver verifies the authenticity of the message with the aid of the senders [[User Authentication Public Key|security-concepts#user-authentication-public-key]], which can easily be fetched from the network. Thus, the origin of the message can be verified.
 
-This mechanism does not only apply for communication between *different users*, but also for information flows between *different clients of the same user*.
+This mechanism does only apply for [[Notifications|messaging#notifications]].
