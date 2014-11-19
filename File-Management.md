@@ -157,3 +157,7 @@ So as to be able to *write* to files, the [[Shared Authentication Key Pair|secur
 This access permission allows a user only to read from the files in a shared folder.
 
 ## Unshare
+
+Folders that have been [[shared|file-management#share]] with other users can also be *unshared*. Only whole folders can be unshared. The unsharing includes all [[File Versions|overall-concept#file-version]] of the files in the unshared folder.
+
+This operation has not yet been implemented, but would comprise the following steps:
