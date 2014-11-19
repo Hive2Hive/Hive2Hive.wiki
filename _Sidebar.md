@@ -31,7 +31,7 @@
     * [[Move|file-management#move]]
     * [[Share|file-management#share]]
     * [[Unshare|file-management]]
-  * Processes
+  * [[Processes|processes]]
   * [[Messaging|messaging]]
 
 * [[FAQ|faq]]
