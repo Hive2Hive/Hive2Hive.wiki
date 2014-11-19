@@ -26,9 +26,9 @@
   * [[File Management|file-management]]
     * [[Add|file-management#add]]
     * [[Modify|file-management#modify]]
+    * [[Recover|file-management#recover]]
     * [[Delete|file-management#delete]]
     * [[Move|file-management#move]]
-    * [[Recover|file-management#recover]]
     * [[Share|file-management#share]]
     * [[Unshare|file-management]]
   * Processes
