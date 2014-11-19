@@ -30,7 +30,7 @@
     * [[Delete|file-management#delete]]
     * [[Move|file-management#move]]
     * [[Share|file-management#share]]
-    * [[Unshare|file-management]]
+    * [[Unshare|file-management#unshare]]
   * [[Versioning & Conflict Management|versioning-&-conflict-management]]
   * [[Processes|processes]]
   * [[Messaging|messaging]]
