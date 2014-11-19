@@ -150,6 +150,8 @@ Hive2Hive supports the distribution of different [[Access Permissions|file-manag
 
 This access permission allows a user to read from and write to ([[modify|file-management#modify]]) the files in a shared folder. Furthermore, it grants the right to invite or kick other users.
 
+So as to be able to *write* to files, the [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]] is shared.
+
 **Read-Only Access**
 
 This access permission allows a user only to read from the files in a shared folder.
