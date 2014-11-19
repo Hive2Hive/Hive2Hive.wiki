@@ -31,6 +31,7 @@
     * [[Move|file-management#move]]
     * [[Share|file-management#share]]
     * [[Unshare|file-management]]
+  * [[Versioning & Conflict Management]]
   * [[Processes|processes]]
   * [[Messaging|messaging]]
 
