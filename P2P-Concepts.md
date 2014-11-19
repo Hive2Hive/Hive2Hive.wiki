@@ -6,6 +6,9 @@
 * [[Hive2Hive Key Mapping|p2p-concepts#hive2hive-key-mapping]]
 * [[Replication|p2p-concepts#replication]]
 * [[Time-to-Live|p2p-concepts#time-to-live-ttl]]
+* [[Peer Management|p2p-concepts#peer-management]]
+  * [[User Client|p2p-concepts#user-client]]
+  * [[Client Session|p2p-concepts#client-session]]
 
 ***
 
