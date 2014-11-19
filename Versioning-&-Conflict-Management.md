@@ -13,7 +13,7 @@ The following data objects are version-controlled:
 
 **Example 1**
 
-Due to due to [[Replication|p2p-concepts#replication]], version X of some data object is stored on multiple peers.
+Due to [[Replication|p2p-concepts#replication]], version X of some data object is stored on multiple peers.
 
 ![Version Conflict Example 1](http://hive2hive.com/wp-content/uploads/2014/03/VersionConflictExample1.png)
 
@@ -26,7 +26,7 @@ This version conflict is detected because all storing peers check whether the ne
 
 **Example 2**
 
-Due to due to [[Replication|p2p-concepts#replication]], version X of some data object is stored on multiple peers: A, B, C, D and E.
+Due to [[Replication|p2p-concepts#replication]], version X of some data object is stored on multiple peers: A, B, C, D and E.
 
 ![Version Conflict Example 2](http://hive2hive.com/wp-content/uploads/2014/03/VersionConflictExample2.png)
 
