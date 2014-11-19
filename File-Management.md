@@ -119,6 +119,22 @@ The process for deleting a folder includes the following steps:
 
 ## Move
 
+On a local disk, files and folders can be *moved* from one parent folder to another. This means that the [[File Tree|overall-concept#file-tree]] indices in the [[User Profile|overall-concept#user-profile]] need to be updated. With this, it is not required to undertake actual file movements in the DHT.
+
+This operation is the same for files and folders.
+
+The move process includes the following steps:
+
+1. The [[User Profile|overall-concept#user-profile]] is fetched from the DHT.
+  1. In the [[File Tree|overall-concept#file-tree]], move the [[File Index|overall-concept#file-index]] or [[Folder Index|overall-concept#folder-index]] to the new parent folder index.
+  2. Put the user profile back to the DHT.
+3. A [[Notification|messaging#notifications]] is sent to [[User Clients|p2p-concepts#user-client]] that:
+  * had access to the old location and have access to the new location.
+  * had access to the old location, but don't have access to the new location. ([[Deletion|file-management#delete]] request.)
+  * didn't have access to the old location, but have access to the new location. ([[Addition|file-management#add]] request.)
+
+ all  that have access to the file.
+
 ## Share
 
 ## Unshare
