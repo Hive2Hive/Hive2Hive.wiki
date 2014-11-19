@@ -62,6 +62,20 @@ The graphic depicts the state transitions that are valid for all `IProcessCompon
 
 ## Execution and Rollback
 
+The process framework uses the following vocabulary to define the lifespan of a process component:
+* **Execution** - The normal process flow, from start to end/position of fail.
+* **Rollback** - The reverse process flow, from end/position of fail to start.
+
+In case of a failure or manual cancellation during a process component's execution, a `ProcessExecutionException` is thrown.
+In case of a failure during a process component's rollback, a `ProcessRollbackException` is thrown.
+Both exceptions grant access to the failing component, the 'source' of failure, in the composite via `getSource()`.
+
+**Note: `ProcessStep`s do not rollback by default!**
+
+As each process step executes something else, it is left to the developer to decide if a step needs to be rolled back an when. In case a step needs to be rolled back, the rollback flag must be set in `doExecute()` with `setRequiresRollback(true)`.
+
+During rollback, the same rule applies in `doRollback()`. The developer decides when the rollback has been finished with `setRequiresRollback(false)`.
+
 ## Process Listeners
 
 Each `IProcessComponent` can be attached with event listeners that implement the `IProcessComponentListener` interface. This interface defines the enlisted methods that are fired for the most fundamental process events. The parameter of type `IProcessEventArgs` provides additional information about the fired event.
