@@ -23,7 +23,7 @@ Hive2Hive uses the term *location key*, as used with TomP2P, which refers to a p
 
 Data objects are stored by using such location keys because they refer to the peer which is responsible for it. A data object's location key is derived from either a public key or custom string:
 * Public Key: Because a public key cannot be chosen manually, a (uniform) distribution of the data is achieved in the long-run.
-*Custom String: This method allows to explicitly select a peer for the storage.
+* Custom String: This method allows to explicitly select a peer for the storage.
 
 In case of TomP2P, a location key consists of 160 bits, allowing 2160 different keys. For each object stored in the DHT, the location key must always be known, otherwise the data is not retrievable because the responsible peer cannot be contacted.
 
