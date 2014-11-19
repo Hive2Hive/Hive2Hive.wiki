@@ -36,9 +36,9 @@ So as to protect a user in the P2P network, she is required to provide a set of 
 In Hive2Hive, the set of these three parameters is referred to the term *user credentials*. The different parameters are required in different applications of the library in order to ensure a user’s privacy.
 
 The user ID is used for the following:
-* Serves as [[Location Key|overall-concept#location-keys]] for the [[User Profile|overall-concept#user-profile]].
-* Serves as [[Location Key|overall-concept#location-keys]] for the [[User Locations|overall-concept#user-profile]].
-* Serves as [[Location Key|overall-concept#location-keys]] for the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
+* Serves as [[Location Key|p2p-concepts#location-keys]] for the [[User Profile|overall-concept#user-profile]].
+* Serves as [[Location Key|p2p-concepts#location-keys]] for the [[User Locations|overall-concept#user-profile]].
+* Serves as [[Location Key|p2p-concepts#location-keys]] for the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
 
 ### User Profile Protection
 
@@ -66,7 +66,7 @@ Each user owns a personal *User Encryption Key Pair* that is created during the 
 
 In Hive2Hive, the public key of a user's *User Encryption Key Pair* is referred to as *User Encryption Public Key* and is published publicly in the DHT, such that everyone can find it. It is used to encrypt data that will be decrypted with the [[User Encryption Private Key|security-concepts#user-encryption-private-key]].
 
-Deriving the [[Location Key|overall-concept#location-keys]] for this key is achieved by hashing the [[User ID|security-concepts#user-credentials]].
+Deriving the [[Location Key|p2p-concepts#location-keys]] for this key is achieved by hashing the [[User ID|security-concepts#user-credentials]].
 
 This key is used for the following:
 * [[Data Encryption|security-concepts#encryption-of-data]]
@@ -93,7 +93,7 @@ In Hive2Hive, the public key of a file's *File Encryption Key Pair* is referred 
 This key is used for the following:
 * [[Data Encryption|security-concepts#encryption-of-data]] of the [[Meta File|overall-concept#meta-file]] of a file.
 * [[Data Encryption|security-concepts#encryption-of-data]] of all [[File Chunks|overall-concept#file-chunk]] of a file.
-* Serves as [[Location Key|overall-concept#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
+* Serves as [[Location Key|p2p-concepts#location-keys]] for the associated [[Meta File|overall-concept#meta-file]].
 
 #### File Encryption Private Key
 
