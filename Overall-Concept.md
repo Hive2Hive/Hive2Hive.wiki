@@ -21,13 +21,12 @@ To understand how Hive2Hive works under the hood, it is necessary to understand 
 
 ## Distributed Hash Table (DHT)
 
-Hive2Hive relies on modern *peer-to-peer* (P2P) technology that is implemented by [[TomP2P|p2p-concepts#tomp2p2]], the most advanced open-source DHT.
+Hive2Hive relies on modern *peer-to-peer* (P2P) technology that is implemented by [[TomP2P|p2p-concepts#tomp2p2]], the most advanced open-source *distributed hash table* ([DHT](http://en.wikipedia.org/wiki/Distributed_hash_table)).
 
-A DHT is a so-called overlay network. A computer can join this overlay network; it is then a peer (or node) of the DHT. All peers together form a ring (or a tree). In a DHT, every node receives an ID (within the namespace of the DHT), which is used to find and locate peers. Data can now be stored in the DHT in a distributed manner, by randomly asking peers to store it. Thus, every peer can store and retrieve data from other peers. 
+A DHT is a network to which different machines, called *peers* or *nodes*, can join. A DHT is a so-called structured *overlay-network* because all peers together form a ring (or a tree) structure. Every peer receives an ID that is used to find and locate it within the DHT. With this, data objects can be stored in a distributed manner by asking peers to store it. Thus, every peer can store and retrieve data from any other peer.
+So as to store a data object, its is assigned an ID within the range of all peer IDs. Having the same ID ranges helps assigning responsibilities over data objects: For any given data object ID, the peer with the closest peer ID is responsible for the storage and replication of this object.
 
-Each peer in the DHT has a unique peer ID, being in the same range as the DHT's location keys. The peer ID helps to find and locate a peer. Having the same ID ranges helps assigning responsibilities over data objects: For any given object ID, the peer with the closest peer ID is responsible for the storage and replication of this object.
-
-To see how Hive2Hive uses this DHT technology, please refer to the [[TomP2P|p2p-concepts#tomp2p2]] wiki section.
+To see how Hive2Hive uses such DHT technology, please refer to the [[TomP2P|p2p-concepts#tomp2p2]] wiki section.
 
 ***
 
