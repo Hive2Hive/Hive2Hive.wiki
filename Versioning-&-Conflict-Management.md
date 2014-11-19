@@ -1,5 +1,5 @@
 ## vDHT
 
-## Put Version Conflicts
+## Version Conflicts
 
 ## Concurrent Modification
