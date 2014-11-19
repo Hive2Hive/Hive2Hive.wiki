@@ -34,6 +34,7 @@
   * [[Versioning & Conflict Management|versioning-&-conflict-management]]
   * [[Processes|processes]]
   * [[Messaging|messaging]]
+  * [[Optimizations|optimizations]]
 
 * [[FAQ|faq]]
 
