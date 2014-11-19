@@ -56,6 +56,13 @@ The modify process includes the following steps:
   1. Each new file chunk is encrypted with the [[File Encryption Public Key|security-concepts#file-encryption-public-key]] that resides in the meta file.
    2. For each new file chunk, a random [[Location Key|overall-concept#location-keys]] is created.
    3. Each new file chunk is put to the DHT using its particular location key.
+   4. All created location keys for the file chunks are added to this meta file.
+4. The meta file is put back to the DHT.
+5. In the [[File Index|overall-concept#file-index]], the modified file's [[MD5 Version Hash|overall-concept#md5-version-hash]] is updated.
+6. A [[Notification|messaging#notifications]] is sent to all [[User Clients|p2p-concepts#user-client]] that have access to the file.
+
+For files that are stored to the DHT, the *maximum number of versions* and the *maximum number of bytes* can be configured. Together, these two values are used to determine the amount of space a file, with all its versions, can fill. In case this space is used up, old [[File Versions|overall-concept#file-version]] are removed from the [[Meta File|overall-concept#meta-file]] and the DHT.
+
 ## Delete
 
 ## Move
