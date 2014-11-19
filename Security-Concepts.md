@@ -117,11 +117,11 @@ Hybrid encryption is recommended for large data as it improves the encryption/de
 | **Object** | **Encryption** |
 |------------|----------------|
 | [[User Profile|overall-concept#user-profile]] |  Symmetric with password and pin (256 bit) |
+| [[User Locations|overall-concept#user-locations]] | public, not encrypted |
+| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | public, not encrypted |
+| [[User Profile Task|messaging#user-profile-tasks]] | Hybrid with RSA (2048 bit) and AES (256 bit) |
 | [[Meta File|overall-concept#meta-file]] | Hybrid with RSA (2048 bit) and AES (256 bit) |
 | [[File Chunk|overall-concept#file-chunk]] | Hybrid with RSA (2048 bit) and AES (256 bit) |
-| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | public, not encrypted |
-| [[User Locations|overall-concept#user-locations]] | public, not encrypted |
-| [[User Profile Task|messaging#user-profile-tasks]] | Hybrid with RSA (2048 bit) and AES (256 bit) |
 
 ### Encryption of Messages
 
