@@ -31,7 +31,7 @@ The process for adding a file includes the following steps:
 2. A new [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is created.
 3. The file is split up into multiple [[File Chunks|overall-concept#file-chunk]].
   1. Each file chunk is encrypted with the created [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
-  2. For each file chunk, a random [[Location Key|overall-concept#location-keys]] is created.
+  2. For each file chunk, a random [[Location Key|p2p-concepts#location-keys]] is created.
   3. Each file chunk is put to the DHT using its particular location key.
 4. A new [[Meta File|overall-concept#meta-file]] is created.
   1. The created *File Encryption Public Key* is added to this meta file.
@@ -61,7 +61,7 @@ The modify process includes the following steps:
 2. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT.
 3. The modified file is split up into multiple, new [[File Chunks|overall-concept#file-chunk]].
   1. Each new file chunk is encrypted with the [[File Encryption Public Key|security-concepts#file-encryption-public-key]] that resides in the meta file.
-   2. For each new file chunk, a random [[Location Key|overall-concept#location-keys]] is created.
+   2. For each new file chunk, a random [[Location Key|p2p-concepts#location-keys]] is created.
    3. Each new file chunk is put to the DHT using its particular location key.
    4. All created location keys for the file chunks are added to this meta file.
 4. The meta file is put back to the DHT.
@@ -82,7 +82,7 @@ The recover process includes the following steps:
 
 1. The [[User Profile|overall-concept#user-profile]] us fetched from the DHT.
   1. The file's [[File Index|overall-concept#file-index]] in looked up in the [[File Tree|overall-concept#file-tree]].
-  2. The [[Location Key|overall-concept#location-keys]] for the [[Meta File|overall-concept#meta-file]] is taken from this [[File Index|overall-concept#file-index]].
+  2. The [[Location Key|p2p-concepts#location-keys]] for the [[Meta File|overall-concept#meta-file]] is taken from this [[File Index|overall-concept#file-index]].
   3. The user profile is put back to the DHT.
 2. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT.
   1. All [[File Chunks|overall-concept#file-chunk]] of the recovered [[File Version|overall-concept#file-version]] are fetched from the DHT.
@@ -185,7 +185,7 @@ This operation has not yet been implemented, but would comprise the following st
 2. A new [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is created.
 3. A new [[Shared Authentication Key Pair|security-concepts#shared-authentication-key-pair]] is created.
 4. For each file in the shared folder:
-  1. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT, using the respective file index as [[Location Key|overall-concept#location-keys]].
+  1. The [[Meta File|overall-concept#meta-file]] is fetched from the DHT, using the respective file index as [[Location Key|p2p-concepts#location-keys]].
     1. For each [[File Version|overall-concept#file-version]] in the meta file:
       1. Re-encrypt all [[File Chunks|overall-concept#file-chunk]] using the created [[File Encryption Public Key|security-concepts#file-encryption-public-key]].
       2. Re-authenticate all file chunks using the created [[File Authentication Private Key|security-concepts#file-authentication-private-key]].
