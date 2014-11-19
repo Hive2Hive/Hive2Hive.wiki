@@ -33,5 +33,3 @@ Deriving the [[Location Key|p2p-concepts#location-keys]] of this other peer (C) 
 As soon as the receiving user (B) logs in to the network, it checks, fetches and processes the task queue stored on peer (C).
 
 The peer responsible for a user's user profile tasks (C) stores all tasks in an ordered queue. The order needs to be conserved because there might be some dependencies between consecutive tasks. Hive2Hive achieves this ordering in the DHT by using [[Content Keys|overall-concept#content-keys]]: The current timestamp, instead of a constant, is encoded and used as content key. This way, it can easily be reconstructed.
-
-*Example: Bob receives a user profile task from Alice that invites him to a shared folder. Some moments later, Alice adds one or multiple files to the shared folder. Since Bob is not online, the tasks are queued in the network until he logs in the next time. The sharing task needs to be processed first, otherwise Bob does not know what to do with Alice’s files if he does not know that she shared the encircling folder with him.*)
