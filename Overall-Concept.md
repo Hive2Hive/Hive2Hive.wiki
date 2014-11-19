@@ -95,6 +95,7 @@ In order to keep track of all users that share the associated folder, a list of 
 ### Meta File
 
 A *meta file* is a separate object in the DHT. It contains the following meta information about the associated file:
+* [[Access Permissions|file-management#access-permissions]] of different users
 * List of [[File Versions|overall-concept#file-version]]
 
 Deriving the [[Location Key|p2p-concepts#location-keys]] for a meta file can be achieved by hashing the [[File Encryption Public Key|security-concepts#file-encryption-public-key]] that is stored in the [[File Index|overall-concept#file-index]].
