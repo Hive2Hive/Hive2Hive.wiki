@@ -171,7 +171,7 @@ This key is used for the following:
 
 By default, the [[User Authentication Key Pair|security-concepts#user-authentication-key-pair]] is used to guarantee authentication. However, as soon as content in the DHT is about to be shared between users, this per-user key pair cannot be used anymore.
 
-Instead, a new key pair, the *Shared Authentication Key Pair*, needs to be created and used for the authentication of the shared content. This applies for both *read/write* and *read-only* [[Access Permissions|]].
+Instead, a new key pair, the *Shared Authentication Key Pair*, needs to be created and used for the authentication of the shared content. This applies for both *read/write* and *read-only* [[Access Permissions|file-management#access-permissions]].
 
 This key-pair is used for [[Data Authentication|security-concepts#authentication-of-data]] of:
 * Shared Files:
