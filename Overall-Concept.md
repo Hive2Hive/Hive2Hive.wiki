@@ -75,7 +75,7 @@ A *file index* comprises the following:
 * [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]]
 * [[MD5 Version Hash|overall-concept#md5-version-hash]]
 
-The [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is used to derive the [[Location Key|overall-concept#location-keys]] of the file's [[Meta File|overall-concept#meta-file]].
+The [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is used to derive the [[Location Key|p2p-concepts#location-keys]] of the file's [[Meta File|overall-concept#meta-file]].
 
 ##### MD5 Version Hash
 
