@@ -4,11 +4,11 @@ The *file management* encapsulates the following operations:
   * [[Adding a File|file-management#adding-a-file]]
   * [[Adding a Folder|file-management#adding-a-folder]]
 * [[Modify|file-management#modify]]
+* [[Recover|file-management#recover]]
 * [[Delete|file-management#delete]]
   * [[Deleting a File|file-management#deleting-a-file]]
   * [[Deleting a Folder|file-management#deleting-a-folder]]
 * [[Move|file-management#move]]
-* [[Recover|file-management#recover]]
 * [[Share|file-management#share]]
 * [[Unshare|file-management]]
 
