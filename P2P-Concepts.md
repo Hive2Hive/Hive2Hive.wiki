@@ -1,6 +1,5 @@
 * [[TomP2P|p2p-concepts#tomp2p]]
   * [[Location Keys|p2p-concepts#location-keys]]
-  * [[Domain Keys|p2p-concepts#domain-keys]]
   * [[Content Keys|p2p-concepts#content-keys]]
   * [[Version Keys|p2p-concepts#version-keys]]
 * [[Hive2Hive Key Mapping|p2p-concepts#hive2hive-key-mapping]]
@@ -46,14 +45,14 @@ Normally, the content keys used in Hive2Hive are hashes of constants, depending 
 
 ## Hive2Hive Key Mapping
 
-| **Object** | **Location Key** | **Content Key** |
-|------------|------------------|-----------------|
-| [[User Profile|overall-concept#user-profile]] | hash([[User Credentials|security-concepts#user-credentials]]) | `USER_PROFILE` |
-| [[Meta File|overall-concept#meta-file]] | hash([[File Encryption Public Key|security-concepts#file-encryption-public-key]]) | `META_FILE` |
-| [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` |
-| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_PUBLIC_KEY` |
-| [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` |
-| [[User Profile Task|messaging#user-profile-tasks]] | hash([[User ID|security-concepts#user-credentials]]) | timestamp |
+| **Object** | **Location Key** | **Content Key** | **Version Key** |
+|------------|------------------|-----------------|-----------------|
+| [[User Profile|overall-concept#user-profile]] | hash([[User Credentials|security-concepts#user-credentials]]) | `USER_PROFILE` | no versioning |
+| [[User Locations|overall-concept#user-locations]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_LOCATIONS` | no versioning |
+| [[User Encryption Public Key|security-concepts#user-encryption-public-key]] | hash([[User ID|security-concepts#user-credentials]]) | `USER_PUBLIC_KEY` | no versioning |
+| [[User Profile Task|messaging#user-profile-tasks]] | hash([[User ID|security-concepts#user-credentials]]) | timestamp | no versioning |
+| [[Meta File|overall-concept#meta-file]] | hash([[File Encryption Public Key|security-concepts#file-encryption-public-key]]) | `META_FILE` | no versioning |
+| [[File Chunk|overall-concept#file-chunk]] | hash(random String) | `FILE_CHUNK` | version counter |
 
 ## Replication
 
