@@ -48,7 +48,7 @@ Although the user profile itself must remain private, the user ID can be made pu
 
 Every user using Hive2Hive can potentially possess several client machines. These clients may even be online at the same time. So in order to know what clients of a user are online, some lookup mechanism for their respective locations is required. For this reason, a per-user list, called *user locations*, is published publicly in the DHT, such that everyone can find it.
 
-Thus, deriving the [[Location Key|overall-concept#location-keys]] for these locations is easy and can be achieved by hashing the *User ID*.
+Thus, deriving the [[Location Key|p2p-concepts#location-keys]] for these locations is easy and can be achieved by hashing the *User ID*.
 
 The user location list contains a list of all online clients (IP address and port).
 
@@ -79,7 +79,7 @@ The [[File Encryption Key Pair|security-concepts#file-encryption-key-pair]] is u
 
 ##### MD5 Version Hash
 
-Each file index also contains a [MD5 hash](http://en.wikipedia.org/wiki/MD5) of the newest version of the associated file. With the aid of this hash, the synchronization process is much easier. Comparing changes on the local disk and in the network is much faster than re-hashing all files when a comparison takes place. As a drawback, however, this hash needs to be updated as soon as the content of the associated file is updated.
+Each file index also contains a [MD5 Hash](http://en.wikipedia.org/wiki/MD5) of the newest version of the associated file. With the aid of this hash, the synchronization process is much easier. Comparing changes on the local disk and in the network is much faster than re-hashing all files when a comparison takes place. As a drawback, however, this hash needs to be updated as soon as the content of the associated file is updated.
 
 #### Folder Index
 
@@ -98,7 +98,7 @@ In order to keep track of all users that share the associated folder, a list of 
 A *meta file* is a separate object in the DHT. It contains the following meta information about the associated file:
 * List of [[File Versions|overall-concept#file-version]]
 
-Deriving the [[Location Key|overall-concept#location-keys]] for a meta file can be achieved by hashing the [[File Encryption Public Key|security-concepts#file-encryption-public-key]] that is stored in the [[File Index|overall-concept#file-index]].
+Deriving the [[Location Key|p2p-concepts#location-keys]] for a meta file can be achieved by hashing the [[File Encryption Public Key|security-concepts#file-encryption-public-key]] that is stored in the [[File Index|overall-concept#file-index]].
 
 #### File Version
 
@@ -111,7 +111,7 @@ A *file version* represents a single version in time of a file. It contains the 
 #### File Chunk
 
 For a better distribution of all data in the network, files are *chunked* to a user-configurable size. All chunks of a file are encrypted with the same public key that is stored in the [[Meta File|overall-concept#meta-file]]. 
-The [[Location Key|overall-concept#location-keys]] of each chunk is randomly generated, ensuring a uniform distribution among all peers in the DHT.
+The [[Location Key|p2p-concepts#location-keys]] of each chunk is randomly generated, ensuring a uniform distribution among all peers in the DHT.
 
 Chunks are the essential data parts in the DHT. To achieve an efficient replication, the chunk size should be rather small and proportional to the assumed bandwith. The bandwidth may differ for each application: Some may need to synchronize chunks over the Internet while others only act in a LAN with higher throughput, lower error rates and latency.
 
