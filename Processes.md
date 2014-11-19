@@ -64,7 +64,17 @@ The graphic depicts the state transitions that are valid for all `IProcessCompon
 
 ## Process Listeners
 
+Each `IProcessComponent` can be attached with event listeners that implement the `IProcessComponentListener` interface. This interface defines the enlisted methods that are fired for the most fundamental process events. The parameter of type `IProcessEventArgs` provides additional information about the fired event.
 
+| **Event** | **Description** |
+|-----------|-----------------|
+| onExecuting | Fires when the observed `IProcessComponent`'s starts its execution. |
+| onRollbacking | Fires when the observed `IProcessComponent`'s starts its rollback. |
+| onPaused | Fires when the observed `IProcessComponent`'s gets paused. |
+| onExecutionSucceeded | Fires if the observed `IProcessComponent`'s execution succeeded. |
+| onExecutionFailed | Fires if the observed `IProcessComponent`'s execution failed. |
+| onRollbackSucceeded | Fires if the observed `IProcessComponent`'s rollback succeeded. |
+| onRollbackFailed | Fires if the observed `IProcessComponent`'s rollback failed. |
 
 ***
 
