@@ -23,6 +23,8 @@ There are many simple ways to improve this experience even more.
 
 [[Start to contribute now!|Contribution]]
 
+Learn more about [[How To Use|how-to-use]] and [[How It Works|how-it-works]].
+
 ## Features
 
 Hive2Hive offers the same basic functionality known from popular synchronization services (e.g., *Dropbox*).
