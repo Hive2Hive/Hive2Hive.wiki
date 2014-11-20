@@ -36,9 +36,12 @@ In Hive2Hive, data objects are stored by using such location keys because they r
 * Public Key: Because a public key cannot be chosen manually, a (uniform) distribution of the data is achieved in the long-run.
 * Custom String: This method allows to explicitly select a peer for the storage.
 
+**Example**
+
 ![Location Keys](http://hive2hive.com/wp-content/uploads/2013/12/LocationKey.png)
 
-*Example: The figure shows the concept of a location key graphically on an example. If the location key is Alice’s user ID Alice (5147), the content is stored on node 4607 because it is the closest one. In contrast, the user ID Bob (1375) would lead to peer 1032. If a public key of an asymmetric key pair is used as the location key, the content gets statistically randomly distributed over the whole DHT. In the example, the target node of the public key’s hash is 243. A good balance of the data is required for a stable network.*
+* If the location key is Alice’s user ID, 'Alice' (hash = 5147), the content is stored on the peer with peer ID 4607 because it is the closest one. In contrast, the user ID 'Bob' (hash = 1375) would lead to peer 1032. 
+* If the location key is some public key (e.g., hash = 269), the content is stored on the peer with peer ID 243.
 
 ### Domain Keys
 
