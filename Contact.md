@@ -1,6 +1,6 @@
 ## Questions? We are here to help!
 
-We want to make sure that you get your answers as fast as possible! We want to make it easy for Hive2Hive users and contributors to talk to us and connect with each other, to share ideas, solve problems and make Hive2Hive awesome!
+We want to make sure that you get your answers as fast as possible! It should be easy for Hive2Hive users and contributors to talk to us and connect with each other, to share ideas, solve problems and make Hive2Hive awesome!
 Here are the main channels we are running, we'd love to hear from you on one of them. We provide you with all information you need and will happily help you!
 
 Also make sure to check our [[FAQ section|FAQ]]. We try to keep it up-to-date!
@@ -9,7 +9,7 @@ Also make sure to check our [[FAQ section|FAQ]]. We try to keep it up-to-date!
 
 [@Hive2Hive](https://twitter.com/Hive2Hive)
 
-Follow us on twitter and let's start a little chat.
+Follow us on Twitter and let's start a little chat.
 
 ### GitHub
 
