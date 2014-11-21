@@ -1,1 +1,2 @@
-How to use H2H...
+We are currently updating our API for realeas 1.2. Therefore, this wiki has not yet been created.
+However, to get an idea how it works in general, just take a look at the [[API Demonstration|getting-started#api-demonstration]].
