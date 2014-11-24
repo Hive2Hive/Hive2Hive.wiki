@@ -11,6 +11,7 @@ In case you didn't find your answer in the list below, you can still [[contact u
 * Can the network be shut down and restarted without data loss?
 * How does Hive2Hive handle churn?
 * Can Hive2Hive be considered as a BTSync alternative?
+* How is it different from Wuala?
 * Is it possible to use Hive2Hive on Android?
 * Is there a Hive2Hive forum?
 * Why does Hive2Hive use TomP2P?
