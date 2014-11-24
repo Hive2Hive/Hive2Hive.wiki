@@ -2,6 +2,12 @@
 * Is there a demo application?
 * Does Hive2Hive require a GUI?
 * Why is there a distinction between small and large files?
+* Does Hive2Hive support LAN synchronization?
+* How secure is Hive2Hive?
+* Are there stable peers in the Internet for bootstrapping?
+* How efficient is Hive2Hive (throughput)?
+* Can the network be shut down and restarted without data loss?
+* How does Hive2Hive handle churn?
 * Can Hive2Hive be considered as a BTSync alternative?
 * Is it possible to use Hive2Hive on Android?
 * Is there a Hive2Hive forum?
