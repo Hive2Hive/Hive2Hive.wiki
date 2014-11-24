@@ -40,3 +40,5 @@ Due to [[Replication|p2p-concepts#replication]], version X of some data object i
 * 3b. Version Y2 is denied on peers A, B and C, because there U1 was faster and Y2 does not base on Y1.
 
 ## Concurrent Modification
+
+TODO
