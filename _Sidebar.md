@@ -13,6 +13,7 @@
   * Joining a P2P Network
   * User Management
   * File Management
+  * Configuration
 
 * [[How It Works|how-it-works]]
   * [[Overall Concept|overall-concept]]
