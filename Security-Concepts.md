@@ -36,9 +36,9 @@ So as to protect a user in the P2P network, she is required to provide a set of 
 In Hive2Hive, the set of these three parameters is referred to the term *user credentials*. The different parameters are required in different applications of the library in order to ensure a user’s privacy.
 
 The user ID is used for the following:
-* Serves as [[Location Key|p2p-concepts#location-keys]] for the [[User Profile|overall-concept#user-profile]].
 * Serves as [[Location Key|p2p-concepts#location-keys]] for the [[User Locations|overall-concept#user-profile]].
 * Serves as [[Location Key|p2p-concepts#location-keys]] for the [[User Encryption Public Key|security-concepts#user-encryption-public-key]].
+* Serves as [[Location Key|p2p-concepts#location-keys]] for the [[User Profile Tasks|messaging#user-profile-tasks]].
 
 ### User Profile Protection
 
