@@ -39,7 +39,6 @@
   * [[Optimizations|optimizations]]
 
 * [[FAQ|faq]]
-  * [[Android|android]]
 
 * [[Contact|contact]]
 
