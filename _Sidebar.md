@@ -14,6 +14,7 @@
   * User Management
   * File Management
   * [[Configuration|configuration]]
+  * [[Android|android]]
 
 * [[How It Works|how-it-works]]
   * [[Overall Concept|overall-concept]]
