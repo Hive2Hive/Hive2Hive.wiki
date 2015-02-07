@@ -65,4 +65,74 @@ FutureRelayNAT futureRelayNAT = peerNat.startRelay(config, relayPeerAddress).awa
 The <code>gcmRegistrationID</code> is the sender ID, which can also be obtained at the Google Developers Console, together with the authentication key.
 
 ### Encryption
+Hive2Hive uses by default the BouncyCastle library for encryption / decryption. Android has adopted (cropped and crappy) version of BouncyCastle as the default security provider. An optimized variant of BC for Android is SpongyCastle. To use SpongyCastle instead of BouncyCastle in Hive2Hive, you need to include the following library in you Android project:
+```
+compile 'com.madgag.spongycastle:prov:{version}'
+```
+
+Then, add these classes:
+```
+public class SpongyCastleEncryption extends H2HDefaultEncryption {
+
+	public SpongyCastleEncryption(IH2HSerialize serializer) {
+		super(serializer, "SC", new SCStrongAESEncryption());
+
+		// install the SC provider instead of the BC provider
+		if (Security.getProvider("SC") == null) {
+			Security.insertProviderAt(new org.spongycastle.jce.provider.BouncyCastleProvider(), 1);
+		}
+	}
+}
+```
+and
+```
+public class SCStrongAESEncryption implements IStrongAESEncryption {
+
+	@Override
+	public byte[] encryptStrongAES(byte[] data, SecretKey key, byte[] initVector) throws GeneralSecurityException {
+		try {
+			return processAESCipher(true, data, key, initVector);
+		} catch (DataLengthException | IllegalStateException | InvalidCipherTextException e) {
+			throw new GeneralSecurityException("Cannot encrypt the data with AES 256bit", e);
+		}
+	}
+
+	@Override
+	public byte[] decryptStrongAES(byte[] data, SecretKey key, byte[] initVector) throws GeneralSecurityException {
+		try {
+			return processAESCipher(false, data, key, initVector);
+		} catch (DataLengthException | IllegalStateException | InvalidCipherTextException e) {
+			throw new GeneralSecurityException("Cannot decrypt the data with AES 256bit", e);
+		}
+	}
+
+	private static byte[] processAESCipher(boolean encrypt, byte[] data, SecretKey key, byte[] initVector)
+			throws DataLengthException, IllegalStateException, InvalidCipherTextException {
+		// seat up engine, block cipher mode and padding
+		AESEngine aesEngine = new AESEngine();
+		CBCBlockCipher cbc = new CBCBlockCipher(aesEngine);
+		PaddedBufferedBlockCipher cipher = new PaddedBufferedBlockCipher(cbc);
+
+		// apply parameters
+		CipherParameters parameters = new ParametersWithIV(new KeyParameter(key.getEncoded()), initVector);
+		cipher.init(encrypt, parameters);
+
+		// process ciphering
+		byte[] output = new byte[cipher.getOutputSize(data.length)];
+
+		int bytesProcessed1 = cipher.processBytes(data, 0, data.length, output, 0);
+		int bytesProcessed2 = cipher.doFinal(output, bytesProcessed1);
+		byte[] result = new byte[bytesProcessed1 + bytesProcessed2];
+		System.arraycopy(output, 0, result, 0, result.length);
+		return result;
+	}
+}
+```
+The first class <code>SpongyCastleEncryption</code> overrides the use of BC with SC. The second class is optional and enables AES encryption with keys larger than 128 bit. If you need at most 128bit, <code>SCStrongAESEncryption</code> is not required.
+
+Use these implementations when you create the peer:
+```
+IH2HNode h2hNode = H2HNode.createNode(FileConfiguration.createDefault(), new SpongyCastleEncryption(serializer), serializer);
+```
+
 ### Serialization
