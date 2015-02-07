@@ -1,4 +1,4 @@
-To answer your first question: Yes Hive2Hive >1.2.0. works on Android. However, some key points need to be regarded.
+To answer your first question: Yes Hive2Hive (above version 1.2.0) works on Android. However, some key points need to be regarded.
 
 ### NAT traversal
 Since mobile phones can be behind the NAT of the cellular network provider, NAT traversal using relay peers needs to be set up. This means, there need to be well-known relay peers in the network. To start relay peers, include the following dependency in your Hive2Hive client:
