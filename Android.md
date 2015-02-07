@@ -60,8 +60,9 @@ The <code>gcmAuthenticationKey</code> is the API key to use Google Cloud Messagi
 At the Android side, you need to configure that you want to use the relay with GCM instead of an open TCP connection:
 ```
 RelayClientConfig config = new AndroidRelayClientConfig(gcmRegistrationID);
+FutureRelayNAT futureRelayNAT = peerNat.startRelay(config, relayPeerAddress).awaitUninterruptibly();
 ```
-
+The <code>gcmRegistrationID</code> is the sender ID, which can also be obtained at the Google Developers Console, together with the authentication key.
 
 ### Encryption
 ### Serialization
