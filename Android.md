@@ -136,3 +136,35 @@ IH2HNode h2hNode = H2HNode.createNode(FileConfiguration.createDefault(), new Spo
 ```
 
 ### Serialization
+Finally, there are some serialization issues with Android. The first one is the use of SpongyCastle instead of BouncyCastle. A serialized SpongyCastle class cannot be simply deserialized into a BouncyCastle class because of the different name space. Therefore the default Java serializer cannot be used and would lead to an exception as soon as the first key(pair) is sent over the network. Instead, use the optimized FST serializer. To prevent namespace conflicts, indices instead of class names are sent over the network. To map the correct index to the correct key implementation, an implementation of <code>ISecurityClassProvider</code> for the used security provider must be provided. If you use SpongyCastle (as explained above), the following implementation at the Android device can be used:
+```
+public class SCSecurityClassProvider implements ISecurityClassProvider {
+	public static final String SECURITY_PROVIDER = BouncyCastleProvider.PROVIDER_NAME;
+
+	@Override
+	public String getSecurityProvider() {
+		return SECURITY_PROVIDER;
+	}
+
+	@Override
+	public Class<? extends RSAPublicKey> getRSAPublicKeyClass() {
+		return BCRSAPublicKey.class;
+	}
+
+	@Override
+	public Class<? extends RSAPrivateKey> getRSAPrivateKeyClass() {
+		return BCRSAPrivateKey.class;
+	}
+
+	@Override
+	public Class<? extends RSAPrivateCrtKey> getRSAPrivateCrtKeyClass() {
+		return BCRSAPrivateCrtKey.class;
+	}
+}
+```
+
+The implementation of the BouncyCastle provider used at "normal" peers is already in Hive2Hive and is automatically used when you use the FSTSerializer together with BouncyCastle. The FST serializer is the default serializer, thus no action at the "normal" peer is required. At the Android peer, the SpongyCastle security provider classes need to be injected:
+```
+IH2HSerialize serializer = new FSTSerializer(false, new SCSecurityClassProvider());
+IH2HNode h2hNode = H2HNode.createNode(FileConfiguration.createDefault(), new SpongyCastleEncryption(serializer), serializer);
+```
