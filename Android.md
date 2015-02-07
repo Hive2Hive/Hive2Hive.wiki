@@ -20,7 +20,7 @@ Since mobile phones can be behind the NAT of the cellular network provider, NAT 
 ```
 
 
-Then start a relay peer using a already connected Hive2Hive node:
+Then start a relay peer using an already connected Hive2Hive node:
 ```
 new PeerBuilderNAT(h2hNode.getPeer().peer()).start();
 ```
@@ -35,9 +35,9 @@ FutureRelayNAT futureRelayNAT = peerNat.startRelay(config, relayPeerAddress).awa
 
 
 ### Energy consumption
-As you can see, we used <code>TCPRelayClientConfig</code> above. This opens a steady TCP connection between the relay peer and the mobile phone to push messages through the NAT. In cellular networks, this connection drains much battery because it needs to be maintained using heartbeats.
+As you can see, we used <code>TCPRelayClientConfig</code> above. This opens a steady TCP connection between the relay peer and the mobile phone to push messages through the NAT. In cellular networks, this connection drains much battery because it needs to be maintained using heartbeats. This prevents the cellular network adapter from going to sleep mode.
 
-You can use the Google Cloud Messaging service with a buffer to omit this TCP connection. It slows down requests because a latency of at least 20s is added. If the quota of mobile peers in the DHT is low, this may not reduce overall performance.
+As a solution, you can use the Google Cloud Messaging service with a buffer to omit this TCP connection. It slows down requests because a latency of at least 20s is added (GCM restrictions). However, if the quota of mobile peers in the DHT is low, this may not reduce overall performance because of the replication.
 
 To use Google Cloud Messaging, include the following additional artifact in your client:
 ```
@@ -55,9 +55,9 @@ MessageBufferConfiguration bufferConfiguration = new MessageBufferConfiguration(
 AndroidRelayServerConfig androidServer = new AndroidRelayServerConfig(gcmAuthenticationKey, 5, bufferConfiguration);
 new PeerBuilderNAT(h2hNode.getPeer().peer()).addRelayServerConfiguration(RelayType.ANDROID, androidServer).start();
 ```
-The <code>gcmAuthenticationKey</code> is the API key to use Google Cloud Messaging. It can be obtained <a href="https://console.developers.google.com/">here</a>.
+The <code>gcmAuthenticationKey</code> is the API key to use Google Cloud Messaging. It can be obtained at the <a href="https://console.developers.google.com/">Google Developers Console</a>.
 
-At the Android side, you need to configure that you want to use the relay with GCM instead of an open TCP connection:
+At the Android side, you need to configure that you want to use the relay with GCM instead of an open TCP connection. First include the same android dependency as above, then use the following code instead of the open TCP connection variant:
 ```
 RelayClientConfig config = new AndroidRelayClientConfig(gcmRegistrationID);
 FutureRelayNAT futureRelayNAT = peerNat.startRelay(config, relayPeerAddress).awaitUninterruptibly();
@@ -65,7 +65,7 @@ FutureRelayNAT futureRelayNAT = peerNat.startRelay(config, relayPeerAddress).awa
 The <code>gcmRegistrationID</code> is the sender ID, which can also be obtained at the Google Developers Console, together with the authentication key.
 
 ### Encryption
-Hive2Hive uses by default the BouncyCastle library for encryption / decryption. Android has adopted (cropped and crappy) version of BouncyCastle as the default security provider. An optimized variant of BC for Android is SpongyCastle. To use SpongyCastle instead of BouncyCastle in Hive2Hive, you need to include the following library in you Android project:
+Hive2Hive uses the BouncyCastle library for encryption / decryption by default. Android has adopted a (cropped and crappy) version of BouncyCastle as the default security provider. An optimized variant of BC for Android is SpongyCastle. To use SpongyCastle instead of BouncyCastle in Hive2Hive, you need to include the following library in you Android project:
 ```
 compile 'com.madgag.spongycastle:prov:{version}'
 ```
