@@ -1,6 +1,6 @@
 To answer your first question: Yes Hive2Hive (above version 1.2.0) works on Android. However, some key points need to be regarded.
 
-### NAT traversal
+### NAT Traversal
 Since mobile phones can be behind the NAT of the cellular network provider, NAT traversal using relay peers needs to be set up. This means, there need to be well-known relay peers in the network. To start relay peers, include the following dependency in your Hive2Hive client:
 ```
 <dependency>
@@ -34,7 +34,7 @@ FutureRelayNAT futureRelayNAT = peerNat.startRelay(config, relayPeerAddress).awa
 ```
 
 
-### Energy consumption
+### Energy Consumption
 As you can see, we used <code>TCPRelayClientConfig</code> above. This opens a steady TCP connection between the relay peer and the mobile phone to push messages through the NAT. In cellular networks, this connection drains much battery because it needs to be maintained using heartbeats. This prevents the cellular network adapter from going to sleep mode.
 
 As a solution, you can use the Google Cloud Messaging service with a buffer to omit this TCP connection. It slows down requests because a latency of at least 20s is added (GCM restrictions). However, if the quota of mobile peers in the DHT is low, this may not reduce overall performance because of the replication.
