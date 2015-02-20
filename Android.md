@@ -2,7 +2,7 @@ To answer your first question: Yes Hive2Hive (above version 1.2.0) works on Andr
 
 ### NAT Traversal
 Since mobile phones can be behind the NAT of the cellular network provider, NAT traversal using relay peers needs to be set up. This means, there need to be well-known relay peers in the network. To start relay peers, include the following dependency in your Hive2Hive client:
-```
+``` xml
 <dependency>
 	<groupId>net.tomp2p</groupId>
 	<artifactId>tomp2p-nat</artifactId>
@@ -21,13 +21,14 @@ Since mobile phones can be behind the NAT of the cellular network provider, NAT 
 
 
 Then start a relay peer using an already connected Hive2Hive node:
-```
+
+``` java
 new PeerBuilderNAT(h2hNode.getPeer().peer()).start();
 ```
 
 Voilà, peers behind NAT devices / firewalls (like mobile phones) can now connect to this relay peer as follows:
 
-```
+``` java
 PeerNAT peerNat = new PeerBuilderNAT(h2hNode.getPeer().peer()).start();
 RelayClientConfig config = new TCPRelayClientConfig();
 FutureRelayNAT futureRelayNAT = peerNat.startRelay(config, relayPeerAddress).awaitUninterruptibly();
@@ -40,7 +41,8 @@ As you can see, we used <code>TCPRelayClientConfig</code> above. This opens a st
 As a solution, you can use the Google Cloud Messaging service with a buffer to omit this TCP connection. It slows down requests because a latency of at least 20s is added (GCM restrictions). However, if the quota of mobile peers in the DHT is low, this may not reduce overall performance because of the replication.
 
 To use Google Cloud Messaging, include the following additional artifact in your client:
-```
+
+``` xml
 <dependency>
 	<groupId>net.tomp2p</groupId>
 	<artifactId>tomp2p-android</artifactId>
@@ -50,7 +52,8 @@ To use Google Cloud Messaging, include the following additional artifact in your
 ```
 
 At the relay side, you need to add the GCM ability separately:
-```
+
+``` java
 MessageBufferConfiguration bufferConfiguration = new MessageBufferConfiguration().bufferAgeLimit(20 * 1000);
 AndroidRelayServerConfig androidServer = new AndroidRelayServerConfig(gcmAuthenticationKey, 5, bufferConfiguration);
 new PeerBuilderNAT(h2hNode.getPeer().peer()).addRelayServerConfiguration(RelayType.ANDROID, androidServer).start();
@@ -66,12 +69,14 @@ The <code>gcmRegistrationID</code> is the sender ID, which can also be obtained 
 
 ### Encryption
 Hive2Hive uses the BouncyCastle library for encryption / decryption by default. Android has adopted a (cropped and crappy) version of BouncyCastle as the default security provider. An optimized variant of BC for Android is SpongyCastle. To use SpongyCastle instead of BouncyCastle in Hive2Hive, you need to include the following library in you Android project:
+
 ```
 compile 'com.madgag.spongycastle:prov:{version}'
 ```
 
 Then, add these classes:
-```
+
+``` java
 public class SpongyCastleEncryption extends H2HDefaultEncryption {
 
 	public SpongyCastleEncryption(IH2HSerialize serializer) {
@@ -85,7 +90,7 @@ public class SpongyCastleEncryption extends H2HDefaultEncryption {
 }
 ```
 and
-```
+``` java
 public class SCStrongAESEncryption implements IStrongAESEncryption {
 
 	@Override
@@ -131,13 +136,15 @@ public class SCStrongAESEncryption implements IStrongAESEncryption {
 The first class <code>SpongyCastleEncryption</code> overrides the use of BC with SC. The second class is optional and enables AES encryption with keys larger than 128 bit. If you need at most 128bit, <code>SCStrongAESEncryption</code> is not required.
 
 Use these implementations when you create the peer:
-```
+
+``` java
 IH2HNode h2hNode = H2HNode.createNode(FileConfiguration.createDefault(), new SpongyCastleEncryption(serializer), serializer);
 ```
 
 ### Serialization
 Finally, there are some serialization issues with Android. The first one is the use of SpongyCastle instead of BouncyCastle. A serialized SpongyCastle class cannot be simply deserialized into a BouncyCastle class because of the different name space. Therefore the default Java serializer cannot be used and would lead to an exception as soon as the first key(pair) is sent over the network. Instead, use the optimized FST serializer. To prevent namespace conflicts, indices instead of class names are sent over the network. To map the correct index to the correct key implementation, an implementation of <code>ISecurityClassProvider</code> for the used security provider must be provided. If you use SpongyCastle (as explained above), the following implementation at the Android device can be used:
-```
+
+``` java
 public class SCSecurityClassProvider implements ISecurityClassProvider {
 	public static final String SECURITY_PROVIDER = BouncyCastleProvider.PROVIDER_NAME;
 
@@ -164,7 +171,8 @@ public class SCSecurityClassProvider implements ISecurityClassProvider {
 ```
 
 The implementation of the BouncyCastle provider used at "normal" peers is already in Hive2Hive and is automatically used when you use the FSTSerializer together with BouncyCastle. The FST serializer is the default serializer, thus no action at the "normal" peer is required. At the Android peer, the SpongyCastle security provider classes need to be injected:
-```
+
+``` java
 IH2HSerialize serializer = new FSTSerializer(false, new SCSecurityClassProvider());
 IH2HNode h2hNode = H2HNode.createNode(FileConfiguration.createDefault(), new SpongyCastleEncryption(serializer), serializer);
 ```
