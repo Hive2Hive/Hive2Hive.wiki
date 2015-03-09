@@ -8,9 +8,9 @@
   * [[Project Structure|getting-started#project-structure]]
 
 * [[How To Use|how-to-use]]
-  * [[Network Management|network-management]]
-  * [[User Management|user-management]]
-  * [[File Management|file-management]]
+  * [[Network Management API|network-management-api]]
+  * [[User Management API|user-management-api]]
+  * [[File Management API|file-management-api]]
   * [[Configuration|configuration]]
   * [[Android|android]]
 
