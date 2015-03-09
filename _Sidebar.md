@@ -8,11 +8,9 @@
   * [[Project Structure|getting-started#project-structure]]
 
 * [[How To Use|how-to-use]]
-  * Hello World
-  * Creating a P2P Network
-  * Joining a P2P Network
-  * User Management
-  * File Management
+  * [[Network Management|network-management]]
+  * [[User Management|user-management]]
+  * [[File Management|file-management]]
   * [[Configuration|configuration]]
   * [[Android|android]]
 
