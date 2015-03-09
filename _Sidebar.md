@@ -1,6 +1,6 @@
-* [[Home|Home]]
+* [[Home|home]]
 
-* [[Contribution|Contribution]]
+* [[Contribution|contribution]]
 
 * [[Getting Started|getting-started]]
   * [[Getting the Binaries|getting-started#getting-the-binaries]]
@@ -11,7 +11,7 @@
   * [[Network Management API|network-management-api]]
   * [[User Management API|user-management-api]]
   * [[File Management API|file-management-api]]
-  * [[Configuration|configuration]]
+  * [[Configuration API|configuration-api]]
   * [[Android|android]]
 
 * [[How It Works|how-it-works]]
