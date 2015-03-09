@@ -1,8 +1,8 @@
 * [[Getting the Binaries|getting-started#getting-the-binaries]]
 * [[API Demonstration|getting-started#api-demonstration]]
-  * [[Network Management|getting-started#network-managmenet]]
-  * [[UserManagement|getting-started#user-managmenet]]
-  * [[File Management|getting-started#file-managmenet]]
+  * [[Network Management|getting-started#network-management]]
+  * [[UserManagement|getting-started#user-management]]
+  * [[File Management|getting-started#file-management]]
 * [[Project Structure|getting-started#project-structure]]
 
 ***
