@@ -16,3 +16,4 @@ In case you didn't find your answer in the list below, you can still [[contact u
 * Is it possible to use Hive2Hive on Android?
 * Is there a Hive2Hive forum?
 * Why does Hive2Hive use TomP2P?
+* Why is Melody so chocolaty?
